@@ -11,7 +11,7 @@ Sitio estático minimalista (HTML + CSS + JS vanilla, **0 dependencias**) en gra
   - Hardening de Active Directory y Zero Trust *(Ford Deysa, 2023–2025)*
 - **02 · Recorrido:** saltos clave de 2023 a 2026 (base previa 2017–2023 condensada).
 - **03 · Certificaciones:** `ACE`, `AZ-900`, `Google Cybersecurity Specialization` + formación complementaria y enlace directo a Credly.
-- **04 · Una nota:** *"Por qué no pasarle un CSV de costes cloud a un LLM y rezar"*.
+- **04 · Notas técnicas:** *"Separando cálculo determinista e IA generativa en FinOps"*.
 
 ## Extras técnicos discretos
 

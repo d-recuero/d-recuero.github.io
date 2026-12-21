@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>David Recuero — Cloud Engineer (GCP)</title>
-  <meta name="description" content="Soy David Recuero, Cloud Engineer en SoftwareOne. Aquí tienes mis certificaciones, lo que he ido sacando adelante y mis pruebas en GCP sin postureo." />
+  <meta name="description" content="David Recuero, Cloud Engineer en SoftwareOne. Certificaciones, proyectos y trayectoria real en Google Cloud Platform." />
   <meta name="theme-color" content="#0c0d10" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0d10'/%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='none' stroke='%23e2b13c' stroke-width='3'/%3E%3Ctext x='32' y='40' text-anchor='middle' fill='%23e2b13c' font-family='monospace' font-weight='700' font-size='22'%3EDR%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -39,14 +39,14 @@
           <div>
             <p class="hero-meta"><span>Madrid</span> · Cloud Engineer (GCP) @ SoftwareOne</p>
             <h1 class="hero-title">
-              Cloud sin humo.<br />
-              <span class="muted">Solo lo que hago de verdad.</span>
+              Google Cloud en la práctica.<br />
+              <span class="muted">Trabajo e hitos reales.</span>
             </h1>
             <p class="hero-copy">
-              Soy David. Llevo un año currando en Google Cloud en SoftwareOne, y antes estuve casi cuatro en sistemas, redes y Active Directory. Como LinkedIn me parece cada vez más un Facebook corporativo, monté esta página para tener mis hitos, certificaciones y pruebas en un sitio limpio y sin adornos.
+              Soy David, Cloud Engineer en SoftwareOne. Llevo un año trabajando con Google Cloud Platform tras casi cuatro años en administración de sistemas, redes y Active Directory. Esta página reúne mis certificaciones, experiencia y prototipos técnicos en un espacio claro y directo.
             </p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="#trabajo">Ver qué he hecho ↓</a>
+              <a class="btn btn-primary" href="#trabajo">Ver experiencia ↓</a>
               <a class="btn btn-ghost" href="https://www.credly.com/users/david-recuero" target="_blank" rel="noopener noreferrer">Credly ↗</a>
               <a class="btn btn-ghost" href="https://www.linkedin.com/in/d-recuero/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
             </div>
@@ -54,7 +54,7 @@
 
           <aside class="dossier" aria-label="Resumen rápido de perfil">
             <div class="dossier-head">
-              <strong>Resumen rápido</strong>
+              <strong>Resumen de perfil</strong>
               <span>Dic 2026</span>
             </div>
             <ul class="dossier-list">
@@ -63,8 +63,8 @@
                 <span class="dossier-val">Cloud Engineer (GCP) · SoftwareOne</span>
               </li>
               <li>
-                <span class="dossier-key">Antes</span>
-                <span class="dossier-val">Soporte y sistemas IT · ~4 años</span>
+                <span class="dossier-key">Experiencia</span>
+                <span class="dossier-val">~4 años previos en sistemas IT</span>
               </li>
               <li>
                 <span class="dossier-key">Certs</span>
@@ -96,10 +96,10 @@
       <div class="wrap">
         <div class="section-head reveal">
           <div>
-            <span class="kicker">01 · Trabajo y pruebas</span>
-            <h2 class="section-title">Pocos puntos, todos reales.</h2>
+            <span class="kicker">01 · Trabajo y prototipos</span>
+            <h2 class="section-title">Proyectos y prototipos.</h2>
             <p class="section-desc">
-              Si algo es un prototipo, lo digo. Si algo lo hice en equipo, también. Sin inflar cifras ni inventar clientes.
+              Cada entrada indica con claridad si se trata de un prototipo, una colaboración en equipo o trabajo en producción.
             </p>
           </div>
           <div class="filter-bar" role="group" aria-label="Filtrar por tipo de trabajo">
@@ -121,7 +121,7 @@
               </div>
               <h3>Auditor FinOps de GCP con IA</h3>
               <p class="work-summary">
-                Una idea propia que llevé a prototipo v1.0 para detectar desperdicio en Google Cloud y sacar un resumen ejecutivo sin dejar que el LLM se invente ni un euro.
+                Prototipo v1.0 de iniciativa propia para detectar recursos infrautilizados en Google Cloud y generar resúmenes ejecutivos verificando cada cifra frente a código determinista.
               </p>
               <div class="work-stack">
                 <span class="tag">Python 3.12</span>
@@ -131,17 +131,17 @@
                 <span class="tag">Cloud Run</span>
                 <span class="tag">pytest</span>
               </div>
-              <button type="button" class="work-action" data-modal="proj-finops">Ver cómo está diseñado →</button>
+              <button type="button" class="work-action" data-modal="proj-finops">Ver arquitectura →</button>
             </div>
 
             <div class="spec-grid">
               <div class="spec-row">
-                <div class="spec-label">Qué problema atacaba</div>
-                <div class="spec-value">Revisar a mano discos huérfanos, IPs libres o SQL sobredimensionados y traducirlo a algo claro para dirección lleva horas.</div>
+                <div class="spec-label">Contexto</div>
+                <div class="spec-value">Identificar manualmente discos huérfanos, IPs libres o SQL sobredimensionados y trasladarlo a un informe ejecutivo requiere horas de análisis.</div>
               </div>
               <div class="spec-row">
-                <div class="spec-label">Cómo lo monté</div>
-                <div class="spec-value">6 reglas deterministas en Python (22 tests en verde) y un adaptador de IA que solo recibe el JSON ya auditado (~6 KB) y pasa por <code>verify_grounding</code>.</div>
+                <div class="spec-label">Enfoque técnico</div>
+                <div class="spec-value">6 reglas deterministas en Python (22 tests en verde) y un adaptador de IA que solo procesa el JSON ya auditado (~6 KB) validado con <code>verify_grounding</code>.</div>
                 <div class="mini-flow" aria-label="Flujo de arquitectura">
                   <span class="step">Python + Pydantic</span>
                   <span class="arrow">→</span>
@@ -153,8 +153,8 @@
                 </div>
               </div>
               <div class="spec-row">
-                <div class="spec-label">Resultado (datos sintéticos)</div>
-                <div class="spec-value">Demo de 23 recursos (~18.500 €/mes simulados): 15 hallazgos, 13,44 % de ahorro teórico y 0 falsos positivos en controles sanos.</div>
+                <div class="spec-label">Validación (datos sintéticos)</div>
+                <div class="spec-value">Escenario de 23 recursos (~18.500 €/mes simulados): 15 hallazgos, 13,44 % de ahorro teórico y 0 falsos positivos en controles sanos.</div>
               </div>
             </div>
           </article>
@@ -168,7 +168,7 @@
               </div>
               <h3>Landing Zone GCP con Fabric FAST</h3>
               <p class="work-summary">
-                Participación guiada dentro del equipo Cloud en el despliegue de 1 Landing Zone de Google Cloud en un entorno regulado.
+                Participación guiada junto al equipo Cloud en el despliegue de 1 Landing Zone de Google Cloud en un entorno regulado.
               </p>
               <div class="work-stack">
                 <span class="tag">Terraform</span>
@@ -182,11 +182,11 @@
             <div class="spec-grid">
               <div class="spec-row">
                 <div class="spec-label">Alcance real</div>
-                <div class="spec-value">1 despliegue <em>Hub &amp; Spoke</em> multi-proyecto hecho en equipo, no diez proyectos en solitario.</div>
+                <div class="spec-value">Despliegue de 1 Landing Zone <em>Hub &amp; Spoke</em> multi-proyecto realizado en equipo.</div>
               </div>
               <div class="spec-row">
-                <div class="spec-label">Qué me llevé</div>
-                <div class="spec-value">Soltura revisando planes de Terraform, gestionando estado y trabajando con módulos estándar de Cloud Foundation Fabric.</div>
+                <div class="spec-label">Aprendizaje principal</div>
+                <div class="spec-value">Experiencia práctica revisando planes de Terraform, gestionando el estado y aplicando módulos estándar de Cloud Foundation Fabric.</div>
               </div>
             </div>
           </article>
@@ -200,7 +200,7 @@
               </div>
               <h3>Hardening de Active Directory y Zero Trust</h3>
               <p class="work-summary">
-                Trabajo de sistemas IT que dejó el entorno más limpio y seguro antes de dar el salto a Google Cloud.
+                Iniciativas de seguridad y automatización ejecutadas en administración de sistemas IT previas a mi transición a Google Cloud.
               </p>
               <div class="work-stack">
                 <span class="tag">Active Directory</span>
@@ -214,12 +214,12 @@
 
             <div class="spec-grid">
               <div class="spec-row">
-                <div class="spec-label">Qué se hizo</div>
-                <div class="spec-value">Script en PowerShell para limpiar +200 cuentas inactivas, refuerzo con GPOs, rediseño de ACLs y backup de 100 GB de datos compartidos.</div>
+                <div class="spec-label">Alcance</div>
+                <div class="spec-value">Automatización con PowerShell para dar de baja más de 200 cuentas inactivas, refuerzo mediante GPOs, rediseño de ACLs y respaldo de 100 GB de datos compartidos.</div>
               </div>
               <div class="spec-row">
-                <div class="spec-label">Extra</div>
-                <div class="spec-value">Limpieza de una intranet antigua en HTML y scripts sencillos para backups e inventario.</div>
+                <div class="spec-label">Adicional</div>
+                <div class="spec-value">Modernización de intranet heredada en HTML y scripts de inventario y copias de seguridad.</div>
               </div>
             </div>
           </article>
@@ -233,9 +233,9 @@
         <div class="section-head reveal">
           <div>
             <span class="kicker">02 · Recorrido</span>
-            <h2 class="section-title">De soporte IT a Google Cloud.</h2>
+            <h2 class="section-title">De sistemas IT a Google Cloud.</h2>
             <p class="section-desc">
-              Los saltos que de verdad explican dónde estoy ahora, sin rellenar con prácticas de hace ocho años.
+              Hitos principales de mi evolución profesional desde administración de sistemas hasta ingeniería Cloud.
             </p>
           </div>
         </div>
@@ -245,7 +245,7 @@
             <span class="t-when">Dic 2026</span>
             <div>
               <h3>PoC v1.0 · Auditor FinOps de GCP con IA</h3>
-              <p>Prototipo sobre datos sintéticos (no en producción), con CI en GitHub Actions, ADRs y 22 tests en verde.</p>
+              <p>Prototipo funcional sobre datos sintéticos (no en producción), con CI en GitHub Actions, ADRs y 22 tests en verde.</p>
             </div>
             <span class="badge badge-amber">Prototipo</span>
           </div>
@@ -254,7 +254,7 @@
             <span class="t-when">Sep 2026</span>
             <div>
               <h3>Google Cloud Associate Cloud Engineer (ACE)</h3>
-              <p>Aprobada después de nueve meses peleándome a diario con proyectos reales en GCP.</p>
+              <p>Obtenida tras nueve meses de operación diaria en proyectos de Google Cloud.</p>
             </div>
             <span class="badge badge-ok">Certificación</span>
           </div>
@@ -272,7 +272,7 @@
             <span class="t-when">Oct 2025</span>
             <div>
               <h3>Microsoft Azure Fundamentals (AZ-900)</h3>
-              <p>Base multi-cloud antes de meterme de lleno en Google Cloud.</p>
+              <p>Base multi-cloud previa a mi especialización en Google Cloud.</p>
             </div>
             <span class="badge badge-ok">Certificación</span>
           </div>
@@ -295,7 +295,7 @@
         <div class="section-head reveal">
           <div>
             <span class="kicker">03 · Certificaciones</span>
-            <h2 class="section-title">Las que están en vigor.</h2>
+            <h2 class="section-title">Acreditaciones en vigor.</h2>
           </div>
           <a class="btn btn-ghost" href="https://www.credly.com/users/david-recuero" target="_blank" rel="noopener noreferrer">Verificar en Credly ↗</a>
         </div>
@@ -337,10 +337,10 @@
 
         <div class="cert-extra reveal">
           <div>
-            <strong>También hecho:</strong> Crash Course on Python (Google, jul 2025) · Ciberseguridad OT (ago 2025) · Networking Basics (Cisco, jul 2024) · Jornadas INCIBE.
+            <strong>Formación adicional:</strong> Crash Course on Python (Google, jul 2025) · Ciberseguridad OT (ago 2025) · Networking Basics (Cisco, jul 2024) · Jornadas INCIBE.
           </div>
           <div>
-            <strong>En radar, sin prisa:</strong> PCA · Agentic Architect
+            <strong>Próximos objetivos:</strong> PCA · Agentic Architect
           </div>
         </div>
       </div>
@@ -351,20 +351,20 @@
       <div class="wrap">
         <div class="section-head reveal">
           <div>
-            <span class="kicker">04 · Una nota</span>
-            <h2 class="section-title">Algo que sí merece la pena contar.</h2>
+            <span class="kicker">04 · Notas técnicas</span>
+            <h2 class="section-title">Arquitectura y aprendizaje técnico.</h2>
           </div>
         </div>
 
         <article class="note-card reveal">
           <div>
             <span class="badge badge-amber">Nota #01 · FinOps + IA</span>
-            <h3>Por qué no pasarle un CSV de costes cloud a un LLM y rezar</h3>
+            <h3>Separando cálculo determinista e IA generativa en FinOps</h3>
             <p>
-              Cuando empecé la prueba del Auditor FinOps tenía clara una cosa: si le sueltas el CSV a un modelo y le pides que calcule ahorros, tarde o temprano te inventa un número. Aquí cuento cómo separé el código que calcula (Python) del que redacta (Gemini / Vertex AI).
+              Al desarrollar la PoC del Auditor FinOps decidí que el modelo de lenguaje no accediera a los datos en bruto ni realizara cálculos. Aquí documento cómo separé la lógica determinista (Python) de la capa de redacción ejecutiva (Gemini / Vertex AI).
             </p>
             <div class="note-meta">
-              <button type="button" class="btn btn-primary" data-modal="note-finops">Leerla entera →</button>
+              <button type="button" class="btn btn-primary" data-modal="note-finops">Leer nota →</button>
               <span class="mono" style="font-size: 0.75rem; color: var(--text-3);">2 min de lectura</span>
             </div>
           </div>
@@ -391,7 +391,7 @@
         </article>
 
         <p class="note-honest">
-          No voy a llenar esto de posts generados por IA solo por publicar. La siguiente caerá cuando la prueba pase a entorno real o me pelee con otro problema interesante.
+          Publicaré nuevas notas a medida que los prototipos pasen a entornos reales o documente aprendizajes técnicos relevantes.
         </p>
       </div>
     </section>
@@ -401,8 +401,8 @@
     <div class="wrap">
       <div class="footer-top">
         <div>
-          <h2 class="footer-title">¿Hablamos de Cloud o algún lío en GCP?</h2>
-          <p class="footer-sub">Me encuentras en LinkedIn y mis certificaciones verificadas están en Credly.</p>
+          <h2 class="footer-title">Contacto y perfiles.</h2>
+          <p class="footer-sub">Puedes conectar conmigo en LinkedIn o consultar mis certificaciones verificadas en Credly.</p>
         </div>
         <div class="footer-actions">
           <a class="btn btn-primary" href="https://www.linkedin.com/in/d-recuero/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
@@ -413,7 +413,7 @@
 
       <div class="footer-bottom">
         <span>David Recuero · Madrid · 2026</span>
-        <span>HTML/CSS/JS limpio · sin frameworks ni relleno · <a href="#inicio">Arriba ↑</a></span>
+        <span>HTML, CSS y JS estático · <a href="#inicio">Arriba ↑</a></span>
       </div>
     </div>
   </footer>

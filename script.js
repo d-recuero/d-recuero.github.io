@@ -1,55 +1,55 @@
 (() => {
   const MODAL_ITEMS = {
     "proj-finops": {
-      eyebrow: "Prototipo · PoC v1.0 (no está en producción)",
+      eyebrow: "Prototipo · PoC v1.0 (no en producción)",
       title: "Auditor FinOps de Google Cloud con IA",
       html: `
-        <p>Es una idea que saqué adelante por mi cuenta dentro de SoftwareOne para ver hasta dónde tenía sentido mezclar reglas FinOps con un LLM. <strong>Es una prueba funcional con datos sintéticos, todavía no corre en producción.</strong></p>
-        <p><strong>Cómo está pensado para no inventarse cifras:</strong></p>
+        <p>Prototipo de iniciativa propia desarrollado en SoftwareOne para evaluar la combinación de reglas FinOps deterministas con modelos de lenguaje. <strong>Es una prueba funcional ejecutada sobre datos sintéticos y aún no está desplegada en producción.</strong></p>
+        <p><strong>Decisiones clave de arquitectura:</strong></p>
         <ul>
-          <li><strong>Cuentas en Python, no en el prompt:</strong> 6 reglas (discos huérfanos, IPs libres, snapshots antiguos, VMs infrautilizadas, buckets sin <em>lifecycle</em> y Cloud SQL sobredimensionado/HA en no-pro) calculan todo con <code>Pydantic v2</code>.</li>
-          <li><strong>La IA solo redacta:</strong> Gemini / Vertex AI recibe únicamente un JSON resumen ya auditado (~6 KB) para escribir el informe ejecutivo. Antes de enseñarlo, <code>verify_grounding</code> comprueba que los números cuadran con Python; si falla o no hay API key, cae a un modo offline.</li>
-          <li><strong>Cero borrados en caliente:</strong> Como en entornos con Terraform nadie quiere un script borrando cosas solo, devuelve la evidencia, el comando <code>gcloud</code> y la pista Terraform para meterlo por PR.</li>
+          <li><strong>Cálculo determinista en Python:</strong> 6 reglas (discos huérfanos, IPs sin asignar, snapshots antiguos, VMs infrautilizadas, buckets sin <em>lifecycle</em> y Cloud SQL sobredimensionado o con HA en entornos no productivos) calculan los importes con contratos <code>Pydantic v2</code>.</li>
+          <li><strong>IA limitada a la narrativa:</strong> Gemini / Vertex AI recibe únicamente un JSON resumen ya auditado (~6 KB) para redactar el informe ejecutivo. La función <code>verify_grounding</code> valida cada cifra frente a Python; ante cualquier discrepancia o ausencia de API key, activa un modo offline.</li>
+          <li><strong>Diseño no destructivo:</strong> No elimina recursos automáticamente. Genera evidencia auditable, comando <code>gcloud</code> validado y referencia Terraform para aplicarlo mediante PR y ventana de cambio.</li>
         </ul>
-        <p><strong>Datos de la prueba (100 % inventados):</strong> dataset de 23 recursos (~18.500 €/mes simulados) con 8 controles sanos para asegurar 0 falsos positivos → 15 hallazgos y ~13,44 % de ahorro teórico. <strong>22 tests en verde</strong> con <code>pytest</code>, CI en GitHub Actions y <code>Dockerfile</code> <em>no-root</em> preparado para Cloud Run.</p>
+        <p><strong>Validación (dataset sintético):</strong> 23 recursos (~18.500 €/mes simulados) con 8 controles sanos para comprobar 0 falsos positivos → 15 hallazgos y ~13,44 % de ahorro teórico. <strong>22 tests en verde</strong> con <code>pytest</code>, CI en GitHub Actions y <code>Dockerfile</code> <em>no-root</em> listo para Cloud Run.</p>
       `
     },
     "proj-fast": {
       eyebrow: "Infraestructura como Código · En equipo",
       title: "Landing Zone en GCP con Terraform (Fabric FAST)",
       html: `
-        <p>Participación guiada junto al equipo Cloud de SoftwareOne en el despliegue de <strong>1 Landing Zone de Google Cloud</strong> en un entorno regulado usando Terraform y <strong>Cloud Foundation Fabric FAST</strong>.</p>
+        <p>Participación guiada junto al equipo Cloud de SoftwareOne en el despliegue de <strong>1 Landing Zone de Google Cloud</strong> en un entorno regulado utilizando Terraform y <strong>Cloud Foundation Fabric FAST</strong>.</p>
         <ul>
-          <li>Arquitectura multi-proyecto separada por entornos (<em>Hub &amp; Spoke</em>, Shared VPC y Project Factory).</li>
-          <li>Trabajo real de revisión de <code>plan</code>, control del estado de Terraform y cambios versionados en equipo.</li>
+          <li>Arquitectura multi-proyecto segregada por entornos (<em>Hub &amp; Spoke</em>, Shared VPC y Project Factory).</li>
+          <li>Revisión práctica de <code>plan</code>, gestión del estado de Terraform y cambios versionados en equipo.</li>
         </ul>
-        <p>Fue la primera que hice de punta a punta con ayuda del equipo, y donde de verdad pillé el truco a cómo se estructura un entorno GCP serio desde cero.</p>
+        <p>Supuso mi primera experiencia completa con esta estructura modular, consolidando buenas prácticas de gobierno y despliegue en Google Cloud.</p>
       `
     },
     "proj-ad": {
       eyebrow: "Sistemas · Ford Deysa (2023–2025)",
-      title: "Hardening de Active Directory y limpieza Zero Trust",
+      title: "Hardening de Active Directory y enfoque Zero Trust",
       html: `
-        <p>Antes de pasarme a Cloud llevé soporte y administración de sistemas IT en Ford Deysa. Dos frentes que sí cambiaron el día a día allí:</p>
+        <p>Principales iniciativas de seguridad y automatización ejecutadas como responsable de soporte y administración de sistemas IT antes de especializarme en Cloud:</p>
         <ul>
-          <li><strong>Limpieza de AD con PowerShell:</strong> automaticé la detección y baja de más de 200 cuentas inactivas y reforcé políticas con GPOs.</li>
-          <li><strong>Permisos y backup de datos compartidos:</strong> rehíce las ACLs con enfoque Zero Trust, documenté quién accedía a qué y aseguré la copia de 100 GB críticos.</li>
-          <li>Aparte, limpié una intranet heredada en HTML antiguo y dejé scripts para backups e inventarios.</li>
+          <li><strong>Depuración de Active Directory con PowerShell:</strong> automatización de la detección y baja de más de 200 cuentas inactivas y refuerzo de directivas mediante GPOs.</li>
+          <li><strong>Control de acceso y respaldo:</strong> rediseño de ACLs bajo enfoque Zero Trust, documentación de permisos y copia de seguridad de 100 GB de datos compartidos críticos.</li>
+          <li><strong>Mantenimiento interno:</strong> modernización de la intranet heredada en HTML y scripts de inventario y backups.</li>
         </ul>
       `
     },
     "note-finops": {
       eyebrow: "Nota #01 · FinOps e IA aplicada",
-      title: "Por qué no pasarle un CSV de costes cloud a un LLM y rezar",
+      title: "Separando cálculo determinista e IA generativa en FinOps",
       html: `
-        <p>Cuando empecé la prueba del Auditor FinOps tenía clara una cosa: si le sueltas un CSV de billing a un modelo y le pides que saque ahorros, tarde o temprano te va a colar un número inventado y quedas retratado.</p>
-        <p>Así que decidí hacerlo justo al revés:</p>
+        <p>Al plantear el prototipo del Auditor FinOps, la premisa de diseño fue evitar que un modelo de lenguaje analizara datos de facturación en bruto o realizara cálculos financieros directamente, reduciendo el riesgo de alucinaciones en métricas críticas.</p>
+        <p>La arquitectura quedó dividida en tres capas:</p>
         <ol>
-          <li><strong>Primero Python y contratos estrictos:</strong> el código normal ejecuta las 6 reglas, saca el ahorro exacto en <code>€/mes</code> y <code>€/año</code> y prepara los comandos <code>gcloud</code>. Ahí no entra ningún LLM.</li>
-          <li><strong>Después la IA, atada corto:</strong> a Gemini / Vertex AI solo le paso un JSON pequeño (~6 KB) con lo ya calculado para que redacte un resumen entendible para alguien no técnico.</li>
-          <li><strong>Verificación automática antes de enseñar nada:</strong> una función <code>verify_grounding</code> cruza las cifras del texto contra las de Python. Si algo no cuadra, se descarta y se muestra el informe determinista offline.</li>
+          <li><strong>Lógica determinista (Python + Pydantic v2):</strong> ejecuta las 6 reglas de optimización, calcula el ahorro exacto en <code>€/mes</code> y <code>€/año</code> y genera los comandos <code>gcloud</code> correspondientes.</li>
+          <li><strong>Capa generativa acotada:</strong> Gemini / Vertex AI recibe únicamente un JSON resumen de ~6 KB ya procesado para redactar una narrativa clara orientada a perfiles técnicos y de gestión.</li>
+          <li><strong>Verificación automática (<code>verify_grounding</code>):</strong> contrasta las cifras del texto generado con los valores calculados en Python. Si detecta cualquier desviación, descarta la salida del modelo y muestra el informe determinista offline.</li>
         </ol>
-        <p>Al final, para cosas de dinero o infraestructura en producción, la IA viene de lujo para explicar rápido lo que pasa, pero las cuentas y el criterio tienen que salir de código predecible.</p>
+        <p>En entornos de costes e infraestructura, los LLM aportan valor al acelerar la síntesis ejecutiva, siempre que la exactitud y las decisiones operativas recaigan sobre código determinista y validación humana.</p>
       `
     }
   };
