@@ -27,7 +27,8 @@
         </ul>
         <p><strong>Demo verificable en vivo (PR #1):</strong> escalar <code>vm_machine_type</code> de <code>e2-medium</code> a <code>n2-standard-4</code> dispara ambos checks en verde y un comentario automático de <strong>+98 €/mes (+86 %, de 114 € a 212 €/mes)</strong>.</p>
         <div class="modal-actions">
-          <a class="btn btn-primary" href="https://github.com/d-recuero/tf-gcp-infracost-lab/pull/1" target="_blank" rel="noopener noreferrer">Ver PR #1 en vivo ↗</a>
+          <a class="btn btn-primary" href="guia-infracost.html">Abrir guía paso a paso →</a>
+          <a class="btn btn-ghost" href="https://github.com/d-recuero/tf-gcp-infracost-lab/pull/1" target="_blank" rel="noopener noreferrer">Ver PR #1 en vivo ↗</a>
           <a class="btn btn-ghost" href="https://github.com/d-recuero/tf-gcp-infracost-lab" target="_blank" rel="noopener noreferrer">Abrir repositorio ↗</a>
         </div>
       `

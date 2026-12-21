@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Guía práctica: Shift-Left FinOps en GCP (Terraform + Infracost) — David Recuero</title>
+  <meta name="description" content="Cómo funciona por debajo tf-gcp-infracost-lab, cómo probarlo gratis en 2 minutos sin credenciales GCP y cómo adaptarlo a un entorno real con Workload Identity Federation." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://d-recuero.github.io/guia-infracost.html" />
+  <meta property="og:title" content="Guía práctica: Shift-Left FinOps en GCP (Terraform + Infracost)" />
+  <meta property="og:description" content="Explicación clara paso a paso, prueba local a 0 €, lectura del comentario de Infracost y adaptación a entornos reales de Google Cloud." />
+  <meta property="og:image" content="https://d-recuero.github.io/og-portfolio.png" />
+  <meta name="theme-color" content="#0c0d10" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0d10'/%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='none' stroke='%23e2b13c' stroke-width='3'/%3E%3Ctext x='32' y='40' text-anchor='middle' fill='%23e2b13c' font-family='monospace' font-weight='700' font-size='22'%3EDR%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261221c" />
+  <link rel="stylesheet" href="guide.css?v=20261221a" />
+</head>
+<body>
+  <div id="read-progress" class="read-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Volver al portfolio de David Recuero">
+        <span class="brand-mark" aria-hidden="true">DR</span>
+        <span>david recuero</span>
+      </a>
+      <nav class="top-nav" aria-label="Navegación de la guía">
+        <a href="index.html">← Portfolio</a>
+        <a href="#en-1-minuto">Cómo funciona</a>
+        <a href="#probar">Pruébalo</a>
+        <a href="#entorno-real">Entorno real</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-cta" href="https://github.com/d-recuero/tf-gcp-infracost-lab" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="guide-hero">
+      <div class="wrap">
+        <div class="guide-breadcrumbs">
+          <a href="index.html">Portfolio</a>
+          <span>/</span>
+          <span>Guías técnicas</span>
+          <span>/</span>
+          <span>Shift-Left FinOps</span>
+        </div>
+        <div class="guide-badges">
+          <span class="badge badge-amber">Guía paso a paso</span>
+          <span class="badge badge-ok">0 € · Sin credenciales GCP</span>
+          <span class="badge badge-muted">Licencia MIT</span>
+        </div>
+        <h1 class="guide-title">Shift-Left FinOps en Google Cloud (Terraform + Infracost)</h1>
+        <p class="guide-lead">
+          Cómo está montado por debajo <code>tf-gcp-infracost-lab</code>, cómo probarlo gratis en dos minutos en tu máquina o en tu GitHub, y qué cuatro piezas cambiar para llevarlo a un entorno real de producción en Google Cloud.
+        </p>
+        <div class="guide-actions">
+          <a class="btn btn-primary" href="https://github.com/d-recuero/tf-gcp-infracost-lab/pull/1" target="_blank" rel="noopener noreferrer">Ver PR #1 en vivo (+98 €/mes) ↗</a>
+          <a class="btn btn-ghost" href="https://github.com/d-recuero/tf-gcp-infracost-lab" target="_blank" rel="noopener noreferrer">Ver código en GitHub ↗</a>
+          <a class="btn btn-ghost" href="#probar">Probar en 2 min ↓</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="docs-shell">
+        <aside class="docs-toc" aria-label="Índice de la guía">
+          <span class="docs-toc-label">En esta guía</span>
+          <ul>
+            <li><a href="#en-1-minuto" class="is-active">1. En 1 minuto</a></li>
+            <li><a href="#piezas">2. Qué hace cada archivo</a></li>
+            <li><a href="#probar">3. Pruébalo en 2 min</a></li>
+            <li><a href="#leer-bot">4. Leer el bot de costes</a></li>
+            <li><a href="#entorno-real">5. Llevarlo a GCP real</a></li>
+            <li><a href="#faq">6. Preguntas frecuentes</a></li>
+          </ul>
+        </aside>
+
+        <article class="docs-body">
+          <!-- 1. En 1 minuto -->
+          <section id="en-1-minuto" class="docs-section">
+            <span class="kicker">01 · Resumen claro</span>
+            <h2>Qué problema resuelve en 1 minuto</h2>
+            <p>
+              En Google Cloud casi siempre nos enteramos de un sobrecoste <strong>a final de mes</strong>, cuando llega la factura y alguien ve una máquina gigante o una base de datos con Alta Disponibilidad (<code>REGIONAL</code>) olvidada en un entorno de pruebas (<code>dev</code>).
+            </p>
+            <p>
+              <strong>Shift-Left FinOps</strong> consiste en mover ese control a la izquierda: directamente a la <strong>Pull Request</strong>, antes de aprobar el cambio y antes de crear nada en la nube. Cada vez que alguien cambia un parámetro de Terraform, GitHub Actions valida las reglas de seguridad/coste y publica automáticamente un comentario con el impacto mensual en euros.
+            </p>
+
+            <div class="flow-box" aria-label="Flujo de ejecución del pipeline Shift-Left FinOps">
+              <svg viewBox="0 0 700 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="18" width="144" height="76" rx="12" fill="#13151a" stroke="#353b47" stroke-width="1.5" />
+                <text x="78" y="49" text-anchor="middle" fill="#f2f3f5" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">1. Pull Request</text>
+                <text x="78" y="69" text-anchor="middle" fill="#a1a9b8" font-family="Inter, sans-serif" font-size="10.5">Cambio en .tfvars</text>
+
+                <path d="M150 56H178" stroke="#707989" stroke-width="1.5" />
+                <path d="M173 51L179 56L173 61" stroke="#707989" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+
+                <rect x="180" y="18" width="156" height="76" rx="12" fill="#13151a" stroke="#353b47" stroke-width="1.5" />
+                <text x="258" y="49" text-anchor="middle" fill="#f2f3f5" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">2. Terraform CI</text>
+                <text x="258" y="69" text-anchor="middle" fill="#a1a9b8" font-family="Inter, sans-serif" font-size="10.5">fmt · validate · plan</text>
+
+                <path d="M336 56H364" stroke="#707989" stroke-width="1.5" />
+                <path d="M359 51L365 56L359 61" stroke="#707989" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+
+                <rect x="366" y="18" width="150" height="76" rx="12" fill="#13151a" stroke="#7aa2c9" stroke-width="1.5" />
+                <text x="441" y="49" text-anchor="middle" fill="#7aa2c9" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">3. Guardrails</text>
+                <text x="441" y="69" text-anchor="middle" fill="#a1a9b8" font-family="Inter, sans-serif" font-size="10.5">terraform test (mock)</text>
+
+                <path d="M516 56H544" stroke="#e2b13c" stroke-width="1.5" />
+                <path d="M539 51L545 56L539 61" stroke="#e2b13c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+
+                <rect x="546" y="18" width="148" height="76" rx="12" fill="rgba(226,177,60,0.12)" stroke="#e2b13c" stroke-width="1.5" />
+                <text x="620" y="49" text-anchor="middle" fill="#e2b13c" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">4. Infracost Bot</text>
+                <text x="620" y="69" text-anchor="middle" fill="#f2f3f5" font-family="Inter, sans-serif" font-size="10.5">+98 €/mes en la PR</text>
+              </svg>
+            </div>
+
+            <div class="callout callout-ok">
+              <strong>Dos mitades del mismo ciclo:</strong> este repositorio cubre la parte preventiva (antes del <code>merge</code>). La otra mitad —auditar recursos ya desplegados, huérfanos o sobredimensionados— la exploré en mi PoC interna de Auditor FinOps con Python e IA.
+            </div>
+          </section>
+
+          <!-- 2. Piezas -->
+          <section id="piezas" class="docs-section">
+            <span class="kicker">02 · Arquitectura real</span>
+            <h2>Qué hace cada archivo por debajo</h2>
+            <p>
+              El laboratorio está diseñado a propósito para ser pequeño y fácil de auditar en cinco minutos. Solo tiene seis archivos con responsabilidad clara:
+            </p>
+
+            <div class="table-wrap">
+              <table class="docs-table">
+                <thead>
+                  <tr>
+                    <th>Archivo</th>
+                    <th>Qué hace en lenguaje claro</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>versions.tf</code></td>
+                    <td>Fija Terraform <code>&gt;= 1.7.0</code> (necesario para <code>mock_provider</code>) y el provider <code>hashicorp/google ~&gt; 7.0</code>. Pasa un token ficticio para poder validar planes en offline sin tocar una cuenta real.</td>
+                  </tr>
+                  <tr>
+                    <td><code>variables.tf</code></td>
+                    <td>Define los parámetros configurables: entorno (<code>dev</code>/<code>pre</code>/<code>pro</code>), región (<code>europe-southwest1</code>), tamaño de VM, GB de disco y disponibilidad de Cloud SQL (<code>ZONAL</code> o <code>REGIONAL</code>).</td>
+                  </tr>
+                  <tr>
+                    <td><code>terraform.tfvars</code></td>
+                    <td>Valores activos hoy en la rama. Para probar el diferencial de costes en una PR basta con editar una sola línea aquí (por ejemplo <code>vm_machine_type</code>).</td>
+                  </tr>
+                  <tr>
+                    <td><code>main.tf</code></td>
+                    <td>Declara 4 recursos típicos de GCP: 1 disco <code>pd-ssd</code> de 100 GB, 1 VM sin IP pública, 1 Cloud SQL PostgreSQL 16 con <code>lifecycle.precondition</code> (bloquea <code>REGIONAL</code> fuera de <code>pro</code>) y 1 bucket privado con regla de <em>lifecycle</em> a <code>NEARLINE</code> a los 90 días.</td>
+                  </tr>
+                  <tr>
+                    <td><code>tests/plan.tftest.hcl</code></td>
+                    <td>Dos tests automáticos en memoria (<code>mock_provider "google" {}</code>): uno comprueba las reglas de seguridad y <em>lifecycle</em>; el otro intenta violar a propósito el guardrail (<code>dev</code> + <code>REGIONAL</code>) y usa <code>expect_failures</code> para verificar que Terraform realmente lo bloquea.</td>
+                  </tr>
+                  <tr>
+                    <td><code>.github/workflows/ci-finops.yml</code></td>
+                    <td>Pipeline de GitHub Actions con 2 jobs independientes: <strong>Terraform CI</strong> (formato, validación, plan offline y tests) e <strong>Infracost FinOps Diff</strong> (compara <code>main</code> contra la rama de la PR y actualiza el comentario en euros).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 3. Pruébalo -->
+          <section id="probar" class="docs-section">
+            <span class="kicker">03 · Start (2 minutos)</span>
+            <h2>Pruébalo sin cuenta de Google Cloud ni tarjeta</h2>
+
+            <h3>Opción A · Ver la demo real en 10 segundos (sin instalar nada)</h3>
+            <p>
+              Abre la <a href="https://github.com/d-recuero/tf-gcp-infracost-lab/pull/1" target="_blank" rel="noopener noreferrer" style="color: var(--amber); text-decoration: underline;">Pull Request #1 (<code>feat/scale-up-vm</code>) ↗</a>. Verás una única línea cambiada (<code>e2-medium</code> → <code>n2-standard-4</code>), los dos checks de GitHub Actions en verde y el comentario real generado por el bot de Infracost.
+            </p>
+
+            <h3>Opción B · Ejecutarlo en local (offline, 0 €)</h3>
+            <p>Solo necesitas <strong>Terraform 1.7+</strong> instalado en tu máquina (macOS, Linux o WSL2). No pide inicio de sesión en GCP ni ejecuta <code>apply</code>:</p>
+
+            <div class="code-block">
+              <div class="code-head">
+                <span>bash · Validación local y tests con mock_provider</span>
+                <button type="button" class="copy-btn" data-copy>Copiar</button>
+              </div>
+              <pre><code>git clone https://github.com/d-recuero/tf-gcp-infracost-lab.git
+cd tf-gcp-infracost-lab
+
+terraform fmt -check -recursive -diff
+terraform init -backend=false
+terraform validate
+terraform plan -refresh=false -input=false -lock=false
+terraform test</code></pre>
+            </div>
+
+            <p>
+              Si quieres comprobar el guardrail con tus propios ojos, prueba a lanzar un plan forzando <code>REGIONAL</code> en entorno <code>dev</code>; Terraform debe abortar con el mensaje de error FinOps:
+            </p>
+
+            <div class="code-block">
+              <div class="code-head">
+                <span>bash · Test manual del bloqueo en Cloud SQL</span>
+                <button type="button" class="copy-btn" data-copy>Copiar</button>
+              </div>
+              <pre><code>terraform plan -refresh=false -lock=false \
+  -var="environment=dev" \
+  -var="sql_availability_type=REGIONAL"</code></pre>
+            </div>
+
+            <h3>Opción C · Activar el bot de Infracost en tu propio GitHub (fork)</h3>
+            <ol>
+              <li>Haz <strong>Fork</strong> de <code>d-recuero/tf-gcp-infracost-lab</code> en tu cuenta de GitHub.</li>
+              <li>Crea una API key gratuita en <a href="https://www.infracost.io/" target="_blank" rel="noopener noreferrer" style="color: var(--amber); text-decoration: underline;">infracost.io ↗</a> (o ejecuta <code>infracost auth login</code> y <code>infracost configure get api_key</code>).</li>
+              <li>En tu fork, ve a <strong>Settings → Secrets and variables → Actions</strong> y crea el secret <code>INFRACOST_API_KEY</code>.</li>
+              <li>Crea una rama nueva, cambia <code>vm_machine_type</code> o <code>data_disk_size_gb</code> en <code>terraform.tfvars</code> y abre una Pull Request hacia <code>main</code>. En ~20 segundos aparecerá el comentario en euros.</li>
+            </ol>
+          </section>
+
+          <!-- 4. Leer el bot -->
+          <section id="leer-bot" class="docs-section">
+            <span class="kicker">04 · Uso diario en revisión de código</span>
+            <h2>Cómo leer el comentario de Infracost antes de aprobar</h2>
+            <p>
+              Este es el resultado real capturado en la PR #1 al cambiar una sola máquina de <code>e2-medium</code> a <code>n2-standard-4</code> en Madrid (<code>europe-southwest1</code>):
+            </p>
+
+            <div class="code-block">
+              <div class="code-head">
+                <span>Salida real · PR #1 (feat/scale-up-vm)</span>
+              </div>
+              <pre><code>~ google_compute_instance.app_vm
+  +€98 (€29 → €127)
+    ~ Instance usage (Linux/UNIX, on-demand, e2-medium → n2-standard-4)
+      +€98 (€27 → €125)
+
+Monthly cost change for d-recuero/tf-gcp-infracost-lab
+Amount:  +€98 (EUR) (€114 → €212)
+Percent: +86%</code></pre>
+            </div>
+
+            <div class="mini-cards">
+              <div class="mini-card">
+                <h4>1. Multiplica siempre por 12</h4>
+                <p>Subir <code>+98 €/mes</code> compromete <strong>+1.176 €/año</strong> en una sola VM. Antes de pulsar <em>Merge</em>, confirma si realmente es <code>pro</code> o si en <code>dev</code>/<code>pre</code> sobra una serie <code>e2</code>.</p>
+              </div>
+              <div class="mini-card">
+                <h4>2. Fijo (730 h) vs variable</h4>
+                <p>VM, discos y Cloud SQL se facturan las 730 h/mes aunque reciban 0 peticiones. En Cloud Storage, ver <code>€0.00</code> no significa gratis: significa que el coste depende del uso real.</p>
+              </div>
+              <div class="mini-card">
+                <h4>3. La trampa de apagar VMs</h4>
+                <p>Detener (<code>STOPPED</code>) una instancia corta el gasto de CPU y RAM, pero los <strong>discos persistentes</strong> y las <strong>IPs estáticas reservadas</strong> siguen facturando el 100 %.</p>
+              </div>
+              <div class="mini-card">
+                <h4>4. Los 3 multiplicadores de GCP</h4>
+                <p>Pasar de <code>e2</code> a <code>n2</code>/<code>c3</code> (&gt;4× en cómputo), activar Cloud SQL <code>REGIONAL</code> (×2 exacto en instancia y disco) o elegir <code>pd-ssd</code> en vez de <code>pd-balanced</code> (~2× por GB).</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. Entorno real -->
+          <section id="entorno-real" class="docs-section">
+            <span class="kicker">05 · Run your own (GCP real)</span>
+            <h2>Qué 4 cosas cambiar para llevarlo a un entorno real</h2>
+            <p>
+              El laboratorio funciona 100 % offline para poder probarse sin riesgo. Si quieres adaptar este mismo patrón a un repositorio real de empresa o cliente en Google Cloud, el salto son cuatro cambios concretos:
+            </p>
+
+            <ol>
+              <li>
+                <strong>Autenticación sin claves JSON (Workload Identity Federation):</strong>
+                elimina <code>offline_access_token</code> en <code>versions.tf</code> y autentica GitHub Actions contra GCP mediante <code>google-github-actions/auth@v2</code> usando WIF y una Service Account con permisos de solo lectura para <code>plan</code>.
+              </li>
+              <li>
+                <strong>Estado remoto segregado por entorno:</strong>
+                añade un bloque <code>backend "gcs"</code> (bucket con versionado activado) y separa los estados de <code>dev</code>, <code>pre</code> y <code>pro</code>. En arquitecturas grandes, monta los recursos sobre módulos estándar como <strong>Cloud Foundation Fabric FAST</strong>.
+              </li>
+              <li>
+                <strong>Políticas de aprobación por umbral de gasto:</strong>
+                además de comentar el diff en la PR, configura guardrails de Infracost (o un check en GitHub Actions) para requerir aprobación de un <em>Tech Lead</em> / FinOps cuando una PR supere un umbral (por ejemplo, <code>+20 %</code> o <code>+500 €/mes</code>).
+              </li>
+              <li>
+                <strong>Refuerzo de seguridad junto a FinOps:</strong>
+                añade un job paralelo con <code>Checkov</code> o <code>Trivy</code> subiendo resultados en formato <strong>SARIF</strong> a la pestaña <em>Security</em> de GitHub para detectar puertos abiertos, cifrado o permisos IAM excesivos en la misma PR.
+              </li>
+            </ol>
+
+            <div class="code-block">
+              <div class="code-head">
+                <span>yaml · Fragmento de autenticación segura con WIF en GitHub Actions</span>
+                <button type="button" class="copy-btn" data-copy>Copiar</button>
+              </div>
+              <pre><code>permissions:
+  contents: read
+  id-token: write
+
+steps:
+  - uses: google-github-actions/auth@v2
+    with:
+      workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
+      service_account: ${{ secrets.GCP_TERRAFORM_PLAN_SA }}</code></pre>
+            </div>
+          </section>
+
+          <!-- 6. FAQ -->
+          <section id="faq" class="docs-section">
+            <span class="kicker">06 · Preguntas frecuentes</span>
+            <h2>Dudas reales y límites honestos</h2>
+
+            <div class="faq-list">
+              <details class="faq-item" open>
+                <summary>¿Qué NO ve Infracost?</summary>
+                <div class="faq-answer">
+                  <p>Infracost calcula con tarifas públicas <strong>On-Demand</strong> de la región elegida (por ejemplo, <code>europe-southwest1</code> Madrid es algo más cara que <code>europe-west1</code> Bélgica). No aplica descuentos corporativos ni <em>Committed Use Discounts (CUDs)</em>, y en recursos de pago por uso (tráfico de red, operaciones de GCS) muestra <code>0 €</code> salvo que configures un archivo <code>infracost-usage.yml</code>. Es un semáforo preventivo excelente, no un sustituto de Cloud Billing.</p>
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>¿Por qué usar <code>lifecycle.precondition</code> si ya existen tests en <code>terraform test</code>?</summary>
+                <div class="faq-answer">
+                  <p>Un <code>assert</code> dentro de <code>terraform test</code> solo salta si ejecutas la suite de pruebas. En cambio, un <code>lifecycle.precondition</code> vive dentro del propio recurso <code>google_sql_database_instance</code>: incluso si alguien intenta ejecutar <code>terraform plan</code> o <code>apply</code> saltándose los tests, Terraform bloquea el despliegue al instante. El test negativo (<code>expect_failures</code>) sirve para demostrar en CI que ese freno sigue funcionando.</p>
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>¿Cómo puede ejecutarse <code>terraform plan</code> sin credenciales reales de GCP?</summary>
+                <div class="faq-answer">
+                  <p>Combinando tres piezas: un <code>access_token</code> placeholder en <code>provider "google"</code>, <code>terraform init -backend=false</code> y <code>terraform plan -refresh=false</code>. Al no refrescar estado remoto ni consultar APIs reales, Terraform valida toda la sintaxis, las variables y el grafo completo contra el esquema del provider a coste 0 €.</p>
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>¿Puedo usar o adaptar este repositorio en mi equipo o empresa?</summary>
+                <div class="faq-answer">
+                  <p>Sí. El repositorio es independiente y se publica bajo <strong>licencia MIT</strong>. Puedes hacer fork o copiar el workflow y los tests directamente, sustituyendo únicamente la autenticación offline por Workload Identity Federation y tu backend remoto de Terraform.</p>
+                </div>
+              </details>
+            </div>
+          </section>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <div>
+          <h2 class="footer-title">Siguiente paso.</h2>
+          <p class="footer-sub">Vuelve al portfolio principal o inspecciona la Pull Request #1 en directo.</p>
+        </div>
+        <div class="footer-actions">
+          <a class="btn btn-primary" href="https://github.com/d-recuero/tf-gcp-infracost-lab/pull/1" target="_blank" rel="noopener noreferrer">Ver PR #1 en vivo ↗</a>
+          <a class="btn btn-ghost" href="index.html">← Volver al portfolio</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>David Recuero · Madrid · 2026 · Licencia MIT en el repositorio</span>
+        <span>HTML, CSS y JS estático · <a href="#">Arriba ↑</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      // Barra de progreso de lectura
+      const progressBar = document.getElementById("read-progress");
+      const updateProgress = () => {
+        if (!progressBar) return;
+        const h = document.documentElement;
+        const max = h.scrollHeight - h.clientHeight;
+        const pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+        progressBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+      };
+      window.addEventListener("scroll", updateProgress, { passive: true });
+      updateProgress();
+
+      // Scroll-spy en el índice lateral
+      const tocLinks = [...document.querySelectorAll('.docs-toc a[href^="#"]')];
+      const sections = [...document.querySelectorAll("section.docs-section[id]")];
+      if (tocLinks.length && sections.length && "IntersectionObserver" in window) {
+        const spy = new IntersectionObserver(
+          (entries) => {
+            const visible = entries
+              .filter((e) => e.isIntersecting)
+              .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+            if (!visible) return;
+            const id = visible.target.id;
+            tocLinks.forEach((a) => {
+              a.classList.toggle("is-active", a.getAttribute("href") === `#${id}`);
+            });
+          },
+          { threshold: [0.2, 0.55], rootMargin: "-15% 0px -45% 0px" }
+        );
+        sections.forEach((s) => spy.observe(s));
+      }
+
+      // Botones de copiar código
+      document.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const code = btn.closest(".code-block")?.querySelector("pre code");
+          if (!code) return;
+          try {
+            await navigator.clipboard.writeText(code.textContent.trim());
+            btn.textContent = "Copiado ✓";
+          } catch {
+            btn.textContent = "Error";
+          }
+          setTimeout(() => {
+            btn.textContent = "Copiar";
+          }, 1800);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
