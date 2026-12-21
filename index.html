@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>David Recuero — Cloud Engineer (GCP)</title>
+  <title>David Recuero — Cloud Engineer (Google Cloud)</title>
   <meta name="description" content="David Recuero, Cloud Engineer en SoftwareOne. Certificaciones, proyectos y trayectoria real en Google Cloud Platform." />
   <meta name="theme-color" content="#0c0d10" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0d10'/%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='none' stroke='%23e2b13c' stroke-width='3'/%3E%3Ctext x='32' y='40' text-anchor='middle' fill='%23e2b13c' font-family='monospace' font-weight='700' font-size='22'%3EDR%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261221b" />
+  <link rel="stylesheet" href="styles.css?v=20261221c" />
 </head>
 <body>
   <div id="read-progress" class="read-progress" aria-hidden="true"></div>
@@ -40,7 +40,7 @@
             <p class="hero-meta"><span>Madrid</span> · SoftwareOne</p>
             <h1 class="hero-title">
               David Recuero.<br />
-              <span class="muted">Cloud Engineer en GCP.</span>
+              <span class="muted">Cloud Engineer en Google Cloud.</span>
             </h1>
             <p class="hero-copy">
               Soy David, Cloud Engineer en SoftwareOne. Llevo un año trabajando con Google Cloud Platform tras casi cuatro años en administración de sistemas, redes y Active Directory. Esta página reúne mis certificaciones, experiencia y prototipos técnicos en un espacio claro y directo.
@@ -60,7 +60,7 @@
             <ul class="dossier-list">
               <li>
                 <span class="dossier-key">Rol</span>
-                <span class="dossier-val">Cloud Engineer (GCP) · SoftwareOne</span>
+                <span class="dossier-val">Cloud Engineer (Google Cloud) · SoftwareOne</span>
               </li>
               <li>
                 <span class="dossier-key">Experiencia</span>
@@ -119,7 +119,7 @@
                 <span class="badge badge-muted">No en producción</span>
                 <span class="work-date">Dic 2026</span>
               </div>
-              <h3>Auditor FinOps de GCP con IA</h3>
+              <h3>Auditor FinOps de Google Cloud con IA</h3>
               <p class="work-summary">
                 Prototipo v1.0 de iniciativa propia para detectar recursos infrautilizados en Google Cloud y generar resúmenes ejecutivos verificando cada cifra frente a código determinista.
               </p>
@@ -159,14 +159,66 @@
             </div>
           </article>
 
-          <!-- Ficha 2: Landing Zone -->
+          <!-- Ficha 2: Lab Shift-Left FinOps (Terraform + Infracost) -->
+          <article class="work-card reveal" data-kind="poc">
+            <div class="work-left">
+              <div class="work-meta">
+                <span class="badge badge-amber">Lab público · GitHub</span>
+                <span class="badge badge-ok">CI + PR en vivo</span>
+                <span class="work-date">Dic 2026</span>
+              </div>
+              <h3>Shift-Left FinOps en Google Cloud (Terraform + Infracost)</h3>
+              <p class="work-summary">
+                Complemento preventivo del Auditor FinOps: repositorio público que valida guardrails de seguridad/coste y publica el impacto mensual en euros en cada Pull Request antes del merge, sin credenciales reales ni <code>apply</code>.
+              </p>
+              <div class="work-stack">
+                <span class="tag">Terraform 1.17</span>
+                <span class="tag">Google Cloud</span>
+                <span class="tag">Infracost</span>
+                <span class="tag">GitHub Actions</span>
+                <span class="tag">terraform test</span>
+                <span class="tag">Shift-Left FinOps</span>
+              </div>
+              <div class="work-actions">
+                <button type="button" class="work-action" data-modal="proj-infracost">Ver arquitectura →</button>
+                <a class="work-action work-action-muted" href="https://github.com/d-recuero/tf-gcp-infracost-lab/pull/1" target="_blank" rel="noopener noreferrer">PR #1 en vivo ↗</a>
+                <a class="work-action work-action-muted" href="https://github.com/d-recuero/tf-gcp-infracost-lab" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+            </div>
+
+            <div class="spec-grid">
+              <div class="spec-row">
+                <div class="spec-label">Complemento del Auditor</div>
+                <div class="spec-value">Mientras el Auditor detecta desperdicio ya desplegado, este flujo frena sobrecostes antes de llegar a producción directamente en la revisión de código.</div>
+              </div>
+              <div class="spec-row">
+                <div class="spec-label">Pipeline y guardrails</div>
+                <div class="spec-value">GitHub Actions ejecuta <code>fmt</code>, <code>validate</code>, <code>plan</code> offline y <code>terraform test</code> con <code>mock_provider</code> (bloquea Cloud SQL <code>REGIONAL</code> fuera de <code>pro</code> y exige <em>lifecycle</em> en GCS y VM sin IP pública).</div>
+                <div class="mini-flow" aria-label="Flujo Shift-Left FinOps">
+                  <span class="step">PR (.tfvars)</span>
+                  <span class="arrow">→</span>
+                  <span class="step">Terraform CI + Tests</span>
+                  <span class="arrow">→</span>
+                  <span class="step">Infracost Diff</span>
+                  <span class="arrow">→</span>
+                  <span class="step accent">Bot € / mes</span>
+                </div>
+              </div>
+              <div class="spec-row">
+                <div class="spec-label">Demo verificable (PR #1)</div>
+                <div class="spec-value">Escalado <code>e2-medium</code> → <code>n2-standard-4</code> en <code>europe-southwest1</code>: comentario automático real de <strong>+98 €/mes (+86 %, de 114 € a 212 €/mes)</strong> con ambos checks en verde.</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Ficha 3: Landing Zone -->
           <article class="work-card reveal" data-kind="team">
             <div class="work-left">
               <div class="work-meta">
                 <span class="badge badge-slate">En equipo</span>
                 <span class="work-date">SoftwareOne · 2026</span>
               </div>
-              <h3>Landing Zone GCP con Fabric FAST</h3>
+              <h3>Landing Zone Google Cloud con Fabric FAST</h3>
               <p class="work-summary">
                 Participación guiada junto al equipo Cloud en el despliegue de 1 Landing Zone de Google Cloud en un entorno regulado.
               </p>
@@ -244,7 +296,16 @@
           <div class="t-row">
             <span class="t-when">Dic 2026</span>
             <div>
-              <h3>PoC v1.0 · Auditor FinOps de GCP con IA</h3>
+              <h3>Lab público · Shift-Left FinOps (Terraform + Infracost)</h3>
+              <p>Repositorio público con Terraform CI, guardrails FinOps en <code>terraform test</code> y bot de costes en EUR comentando en vivo en PR #1.</p>
+            </div>
+            <span class="badge badge-ok">Código abierto</span>
+          </div>
+
+          <div class="t-row">
+            <span class="t-when">Dic 2026</span>
+            <div>
+              <h3>PoC v1.0 · Auditor FinOps de Google Cloud con IA</h3>
               <p>Prototipo funcional sobre datos sintéticos (no en producción), con CI en GitHub Actions, ADRs y 22 tests en verde.</p>
             </div>
             <span class="badge badge-amber">Prototipo</span>
@@ -262,7 +323,7 @@
           <div class="t-row">
             <span class="t-when">Dic 2025 → hoy</span>
             <div>
-              <h3>Cloud Engineer (GCP) · SoftwareOne</h3>
+              <h3>Cloud Engineer (Google Cloud) · SoftwareOne</h3>
               <p>Operación de servicios gestionados en GCP: IAM / Entra ID, VPC Service Controls, Security Command Center, GKE, conectividad híbrida y 1 Landing Zone con Fabric FAST en equipo.</p>
             </div>
             <span class="badge badge-slate">Rol actual</span>
@@ -428,6 +489,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=20261221b"></script>
+  <script src="script.js?v=20261221c"></script>
 </body>
 </html>

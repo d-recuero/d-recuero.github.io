@@ -563,6 +563,14 @@ h1, h2, h3, h4 {
   gap: 6px;
 }
 
+.work-actions {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+}
+
 .work-action {
   margin-top: 18px;
   display: inline-flex;
@@ -574,6 +582,18 @@ h1, h2, h3, h4 {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 600;
+  color: var(--amber);
+}
+
+.work-actions .work-action {
+  margin-top: 0;
+}
+
+.work-action-muted {
+  color: var(--text-2);
+}
+
+.work-action-muted:hover {
   color: var(--amber);
 }
 
@@ -934,6 +954,13 @@ footer {
 
 .modal-content li {
   margin-bottom: 8px;
+}
+
+.modal-actions {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 /* Revelado sutil al hacer scroll */

@@ -14,9 +14,27 @@
         <p><strong>Validación (dataset sintético):</strong> 23 recursos (~18.500 €/mes simulados) con 8 controles sanos para comprobar 0 falsos positivos → 15 hallazgos y ~13,44 % de ahorro teórico. <strong>22 tests en verde</strong> con <code>pytest</code>, CI en GitHub Actions y <code>Dockerfile</code> <em>no-root</em> listo para Cloud Run.</p>
       `
     },
+    "proj-infracost": {
+      eyebrow: "Lab público · GitHub + CI en vivo",
+      title: "Shift-Left FinOps en Google Cloud (Terraform + Infracost)",
+      html: `
+        <p>Repositorio público diseñado como <strong>complemento preventivo</strong> del Auditor FinOps: en lugar de detectar desperdicio una vez desplegado, valida guardrails y estima el impacto económico mensual en euros dentro de la propia Pull Request antes de aprobar el <code>merge</code>.</p>
+        <p><strong>Arquitectura del flujo (coste 0 €, sin credenciales reales ni <code>apply</code>):</strong></p>
+        <ul>
+          <li><strong>Stack Google Cloud modelado (4 recursos):</strong> Compute Engine VM (<code>e2-medium</code>), Persistent Disk SSD adicional (100 GB), Cloud SQL PostgreSQL 16 (<code>ZONAL</code>) y bucket Cloud Storage en <code>europe-southwest1</code>.</li>
+          <li><strong>Guardrails automáticos con <code>terraform test</code> (<code>mock_provider</code>):</strong> verifica prevención de acceso público y UBLA en GCS, política de <em>lifecycle</em> a <code>NEARLINE</code> (90 días), VM sin IP externa y un <code>lifecycle.precondition</code> (validado con test negativo <code>expect_failures</code>) que bloquea Cloud SQL <code>REGIONAL</code> fuera de <code>pro</code>.</li>
+          <li><strong>Infracost en GitHub Actions:</strong> compara la rama de la PR frente a <code>main</code> y publica automáticamente la tabla de diferencial mensual en EUR.</li>
+        </ul>
+        <p><strong>Demo verificable en vivo (PR #1):</strong> escalar <code>vm_machine_type</code> de <code>e2-medium</code> a <code>n2-standard-4</code> dispara ambos checks en verde y un comentario automático de <strong>+98 €/mes (+86 %, de 114 € a 212 €/mes)</strong>.</p>
+        <div class="modal-actions">
+          <a class="btn btn-primary" href="https://github.com/d-recuero/tf-gcp-infracost-lab/pull/1" target="_blank" rel="noopener noreferrer">Ver PR #1 en vivo ↗</a>
+          <a class="btn btn-ghost" href="https://github.com/d-recuero/tf-gcp-infracost-lab" target="_blank" rel="noopener noreferrer">Abrir repositorio ↗</a>
+        </div>
+      `
+    },
     "proj-fast": {
       eyebrow: "Infraestructura como Código · En equipo",
-      title: "Landing Zone en GCP con Terraform (Fabric FAST)",
+      title: "Landing Zone en Google Cloud con Terraform (Fabric FAST)",
       html: `
         <p>Participación guiada junto al equipo Cloud de SoftwareOne en el despliegue de <strong>1 Landing Zone de Google Cloud</strong> en un entorno regulado utilizando Terraform y <strong>Cloud Foundation Fabric FAST</strong>.</p>
         <ul>
