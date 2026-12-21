@@ -1,115 +1,125 @@
 (() => {
-  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let animationsPaused = prefersReduced;
-
-  // Datos de modales (100 % reales y anonimizados)
   const MODAL_ITEMS = {
     "proj-finops": {
-      eyebrow: "Prototipo · PoC v1.0 (no en producción)",
-      title: "Auditor FinOps de Google Cloud (GCP) con IA",
+      eyebrow: "Prototipo · PoC v1.0 (no está en producción)",
+      title: "Auditor FinOps de Google Cloud con IA",
       html: `
-        <p>Prototipo nacido de una idea propia en SoftwareOne para automatizar la detección de desperdicio en entornos GCP y traducirlo a un informe ejecutivo claro. <strong>Actualmente es una PoC funcional sobre datos sintéticos, no está desplegada en producción.</strong></p>
-        <p><strong>Decisiones clave de arquitectura:</strong></p>
+        <p>Es una idea que saqué adelante por mi cuenta dentro de SoftwareOne para ver hasta dónde tenía sentido mezclar reglas FinOps con un LLM. <strong>Es una prueba funcional con datos sintéticos, todavía no corre en producción.</strong></p>
+        <p><strong>Cómo está pensado para no inventarse cifras:</strong></p>
         <ul>
-          <li><strong>Privacidad 100 %:</strong> Probada exclusivamente con un dataset sintético reproducible (23 recursos en <code>pro</code>/<code>pre</code>/<code>dev</code>, incluyendo 8 controles sanos para verificar 0 falsos positivos).</li>
-          <li><strong>Cálculo determinista en Python:</strong> 6 reglas FinOps, ahorros en <code>€/mes</code> y <code>€/año</code> y comandos <code>gcloud</code> salen de Python + contratos <code>Pydantic v2</code>. El LLM nunca inventa importes.</li>
-          <li><strong>IA desacoplada con grounding:</strong> El adaptador Gemini / Vertex AI solo recibe un JSON resumen ya auditado (~6 KB) para redactar la narrativa ejecutiva. Una función <code>verify_grounding</code> valida cada cifra frente a Python con fallback 100 % offline.</li>
-          <li><strong>No destructiva por diseño:</strong> No borra nada en caliente; genera evidencia, comando validado y pista Terraform para aplicar vía PR y ventana de cambio.</li>
+          <li><strong>Cuentas en Python, no en el prompt:</strong> 6 reglas (discos huérfanos, IPs libres, snapshots antiguos, VMs infrautilizadas, buckets sin <em>lifecycle</em> y Cloud SQL sobredimensionado/HA en no-pro) calculan todo con <code>Pydantic v2</code>.</li>
+          <li><strong>La IA solo redacta:</strong> Gemini / Vertex AI recibe únicamente un JSON resumen ya auditado (~6 KB) para escribir el informe ejecutivo. Antes de enseñarlo, <code>verify_grounding</code> comprueba que los números cuadran con Python; si falla o no hay API key, cae a un modo offline.</li>
+          <li><strong>Cero borrados en caliente:</strong> Como en entornos con Terraform nadie quiere un script borrando cosas solo, devuelve la evidencia, el comando <code>gcloud</code> y la pista Terraform para meterlo por PR.</li>
         </ul>
-        <p><strong>Stack:</strong> Python 3.12, FastAPI, Pydantic v2, <code>pytest</code> (22 tests en verde), HTML/CSS/JS autocontenido, <code>Dockerfile</code> <em>no-root</em> listo para Cloud Run (<code>min-instances=0</code>), CI en GitHub Actions y ADRs.</p>
-        <p><strong>Resultado en demo sintética (~18.500 €/mes simulados):</strong> 15 hallazgos, ahorro potencial del 13,44 % (~2.486 €/mes · ~29.834 €/año) y 10 <em>quick wins</em> de bajo riesgo.</p>
+        <p><strong>Datos de la prueba (100 % inventados):</strong> dataset de 23 recursos (~18.500 €/mes simulados) con 8 controles sanos para asegurar 0 falsos positivos → 15 hallazgos y ~13,44 % de ahorro teórico. <strong>22 tests en verde</strong> con <code>pytest</code>, CI en GitHub Actions y <code>Dockerfile</code> <em>no-root</em> preparado para Cloud Run.</p>
       `
     },
     "proj-fast": {
-      eyebrow: "IaC · Trabajo en equipo",
-      title: "Despliegue de Landing Zone GCP con Fabric FAST",
+      eyebrow: "Infraestructura como Código · En equipo",
+      title: "Landing Zone en GCP con Terraform (Fabric FAST)",
       html: `
-        <p>Participación guiada dentro del equipo Cloud de SoftwareOne en el despliegue de <strong>1 Landing Zone GCP</strong> en un entorno <em>enterprise</em> regulado utilizando Terraform y <strong>Cloud Foundation Fabric FAST</strong>.</p>
+        <p>Participación guiada junto al equipo Cloud de SoftwareOne en el despliegue de <strong>1 Landing Zone de Google Cloud</strong> en un entorno regulado usando Terraform y <strong>Cloud Foundation Fabric FAST</strong>.</p>
         <ul>
-          <li>Estructura multi-proyecto segregada (<em>Hub &amp; Spoke</em>, Shared VPC y Project Factory).</li>
-          <li>Aprendizaje práctico de revisión de planes, gestión de estado y cambios versionados en equipo.</li>
+          <li>Arquitectura multi-proyecto separada por entornos (<em>Hub &amp; Spoke</em>, Shared VPC y Project Factory).</li>
+          <li>Trabajo real de revisión de <code>plan</code>, control del estado de Terraform y cambios versionados en equipo.</li>
         </ul>
+        <p>Fue la primera que hice de punta a punta con ayuda del equipo, y donde de verdad pillé el truco a cómo se estructura un entorno GCP serio desde cero.</p>
       `
     },
     "proj-ad": {
       eyebrow: "Sistemas · Ford Deysa (2023–2025)",
-      title: "Hardening de Active Directory y migración Zero Trust",
+      title: "Hardening de Active Directory y limpieza Zero Trust",
       html: `
-        <p>Iniciativas de seguridad y automatización ejecutadas como responsable de soporte y administración de sistemas IT antes de dar el salto a Google Cloud.</p>
+        <p>Antes de pasarme a Cloud llevé soporte y administración de sistemas IT en Ford Deysa. Dos frentes que sí cambiaron el día a día allí:</p>
         <ul>
-          <li>Automatización con <strong>PowerShell</strong> para identificar y eliminar más de 200 cuentas inactivas y refuerzo de directivas con GPOs.</li>
-          <li>Rediseño de permisos (ACLs) bajo enfoque Zero Trust, documentación y copia de seguridad de 100 GB de datos críticos compartidos.</li>
-          <li>Modernización de la intranet corporativa de HTML heredado a código limpio y scripts de inventario/backups.</li>
+          <li><strong>Limpieza de AD con PowerShell:</strong> automaticé la detección y baja de más de 200 cuentas inactivas y reforcé políticas con GPOs.</li>
+          <li><strong>Permisos y backup de datos compartidos:</strong> rehíce las ACLs con enfoque Zero Trust, documenté quién accedía a qué y aseguré la copia de 100 GB críticos.</li>
+          <li>Aparte, limpié una intranet heredada en HTML antiguo y dejé scripts para backups e inventarios.</li>
         </ul>
       `
     },
     "note-finops": {
-      eyebrow: "Nota técnica · FinOps & IA aplicada",
+      eyebrow: "Nota #01 · FinOps e IA aplicada",
       title: "Por qué no pasarle un CSV de costes cloud a un LLM y rezar",
       html: `
-        <p>Cuando empecé a construir la PoC del <strong>Auditor FinOps de GCP con IA</strong> (un prototipo personal que todavía no está en producción), mi primera regla de arquitectura fue justo la contraria a lo habitual: <strong>el LLM no toca ni un dato crudo ni calcula un solo euro.</strong></p>
+        <p>Cuando empecé la prueba del Auditor FinOps tenía clara una cosa: si le sueltas un CSV de billing a un modelo y le pides que saque ahorros, tarde o temprano te va a colar un número inventado y quedas retratado.</p>
+        <p>Así que decidí hacerlo justo al revés:</p>
         <ol>
-          <li><strong>Cálculo 100 % determinista en Python + Pydantic v2:</strong> 6 reglas FinOps auditan el inventario sintético, calculan el ahorro exacto en <code>€/mes</code> y <code>€/año</code> y generan comandos <code>gcloud</code> validados + pista Terraform. Validado con controles sanos para garantizar 0 falsos positivos y 22 tests en verde.</li>
-          <li><strong>La IA solo redacta, nunca inventa:</strong> Gemini / Vertex AI recibe únicamente un JSON resumen ya auditado (~6 KB). Una verificación automática comprueba que cada cifra redactada coincide al céntimo con Python; si no, hace <em>fallback</em> a modo 100 % offline.</li>
-          <li><strong>Privacidad y seguridad por diseño:</strong> Datos 100 % sintéticos, contenedor ligero <em>no-root</em> listo para Cloud Run (<code>min-instances=0</code>) y enfoque no destructivo: genera la evidencia y el fix para aplicarlo vía PR.</li>
+          <li><strong>Primero Python y contratos estrictos:</strong> el código normal ejecuta las 6 reglas, saca el ahorro exacto en <code>€/mes</code> y <code>€/año</code> y prepara los comandos <code>gcloud</code>. Ahí no entra ningún LLM.</li>
+          <li><strong>Después la IA, atada corto:</strong> a Gemini / Vertex AI solo le paso un JSON pequeño (~6 KB) con lo ya calculado para que redacte un resumen entendible para alguien no técnico.</li>
+          <li><strong>Verificación automática antes de enseñar nada:</strong> una función <code>verify_grounding</code> cruza las cifras del texto contra las de Python. Si algo no cuadra, se descarta y se muestra el informe determinista offline.</li>
         </ol>
-        <p><strong>Conclusión tras probar la PoC:</strong> la IA generativa brilla al traducir hallazgos técnicos a decisiones ejecutivas en segundos, pero la fiabilidad en Cloud y FinOps sigue dependiendo de código determinista, contratos estrictos y criterio humano.</p>
+        <p>Al final, para cosas de dinero o infraestructura en producción, la IA viene de lujo para explicar rápido lo que pasa, pero las cuentas y el criterio tienen que salir de código predecible.</p>
       `
     }
   };
 
-  // Scroll-spy para cabecera y rail lateral
-  const sections = [...document.querySelectorAll("section[id], footer[id]")];
-  const railLinks = [...document.querySelectorAll(".rail-link")];
-  const topLinks = [...document.querySelectorAll(".top-nav a")];
-
-  const setActive = (id) => {
-    railLinks.forEach((el) => {
-      el.classList.toggle("is-active", el.getAttribute("href") === `#${id}`);
-    });
-    topLinks.forEach((el) => {
-      el.classList.toggle("is-active", el.getAttribute("href") === `#${id}`);
-    });
+  // Barra superior de progreso de lectura
+  const progressBar = document.getElementById("read-progress");
+  const updateProgress = () => {
+    if (!progressBar) return;
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    const pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+    progressBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
   };
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  updateProgress();
 
+  // Scroll-spy sutil en cabecera
+  const navLinks = [...document.querySelectorAll('.top-nav a[href^="#"]')];
+  const sections = [...document.querySelectorAll("section[id]")];
   const spy = new IntersectionObserver(
     (entries) => {
       const visible = entries
         .filter((e) => e.isIntersecting)
         .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (visible) setActive(visible.target.id);
+      if (!visible) return;
+      const id = visible.target.id;
+      navLinks.forEach((a) => {
+        a.classList.toggle("is-active", a.getAttribute("href") === `#${id}`);
+      });
     },
-    { threshold: [0.25, 0.5], rootMargin: "-18% 0px -35% 0px" }
+    { threshold: [0.25, 0.55], rootMargin: "-20% 0px -35% 0px" }
   );
-
   sections.forEach((s) => spy.observe(s));
 
-  // Pausar insignias / animaciones globales
-  const badgeBtn = document.getElementById("toggle-badges");
-  const marqueeWrap = document.getElementById("badges-marquee");
-  if (badgeBtn && marqueeWrap) {
-    badgeBtn.addEventListener("click", () => {
-      const paused = marqueeWrap.classList.toggle("paused");
-      badgeBtn.textContent = paused ? "Reanudar insignias" : "Pausar insignias";
-      badgeBtn.setAttribute("aria-pressed", String(paused));
-    });
+  // Revelado sutil de bloques al hacer scroll
+  const reveals = document.querySelectorAll(".reveal");
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const revObserver = new IntersectionObserver(
+      (entries, obs) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            obs.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.12 }
+    );
+    reveals.forEach((el) => revObserver.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add("is-in"));
   }
 
-  const pauseAllBtn = document.getElementById("toggle-animations");
-  const syncPauseUI = () => {
-    document.body.classList.toggle("is-paused", animationsPaused);
-    if (pauseAllBtn) {
-      pauseAllBtn.textContent = animationsPaused ? "Reanudar animaciones" : "Pausar animaciones";
-      pauseAllBtn.setAttribute("aria-pressed", String(animationsPaused));
-    }
-  };
-  syncPauseUI();
-  if (pauseAllBtn) {
-    pauseAllBtn.addEventListener("click", () => {
-      animationsPaused = !animationsPaused;
-      syncPauseUI();
+  // Filtros de proyectos
+  const filterBtns = [...document.querySelectorAll(".filter-btn")];
+  const workCards = [...document.querySelectorAll(".work-card")];
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const filter = btn.dataset.filter;
+      filterBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+      workCards.forEach((card) => {
+        const match = filter === "all" || card.dataset.kind === filter;
+        card.classList.toggle("is-hidden", !match);
+      });
     });
-  }
+  });
 
   // Modal accesible
   const backdrop = document.getElementById("detail-modal");
@@ -150,57 +160,38 @@
       if (e.target === backdrop) closeModal();
     });
   }
+
+  // Escape cierra modal; teclas 1-4 saltan de sección
+  const sectionMap = { "1": "trabajo", "2": "recorrido", "3": "certificaciones", "4": "nota" };
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && backdrop && backdrop.classList.contains("is-open")) {
       closeModal();
+      return;
+    }
+    if (backdrop && backdrop.classList.contains("is-open")) return;
+    const tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || e.metaKey || e.ctrlKey || e.altKey) return;
+    const targetId = sectionMap[e.key];
+    if (targetId) {
+      const target = document.getElementById(targetId);
+      if (target) target.scrollIntoView({ behavior: "smooth" });
     }
   });
 
-  // Canvas de estrellas sutil en el hero
-  const canvas = document.getElementById("star-canvas");
-  if (canvas && canvas.getContext) {
-    const ctx = canvas.getContext("2d");
-    const colors = ["#57caff", "#a8c0db", "#5cdb6d", "#ffd427", "#ffffff"];
-    let stars = [];
-    let width = 0;
-    let height = 0;
-
-    const resize = () => {
-      const rect = canvas.parentElement.getBoundingClientRect();
-      width = canvas.width = Math.max(1, Math.floor(rect.width));
-      height = canvas.height = Math.max(1, Math.floor(rect.height));
-      const count = Math.min(72, Math.floor((width * height) / 14000));
-      stars = Array.from({ length: count }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: Math.random() * 1.8 + 0.5,
-        vy: Math.random() * 0.14 + 0.04,
-        alpha: Math.random() * 0.5 + 0.2,
-        phase: Math.random() * Math.PI * 2,
-        color: colors[Math.floor(Math.random() * colors.length)]
-      }));
-    };
-
-    const draw = (t) => {
-      ctx.clearRect(0, 0, width, height);
-      for (const s of stars) {
-        if (!animationsPaused) {
-          s.y -= s.vy;
-          if (s.y < -4) s.y = height + 4;
-        }
-        const twinkle = animationsPaused ? s.alpha : s.alpha * (0.65 + 0.35 * Math.sin(t * 0.0012 + s.phase));
-        ctx.globalAlpha = twinkle;
-        ctx.fillStyle = s.color;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fill();
+  // Copiar enlace de la web en el footer
+  const copyBtn = document.getElementById("copy-url");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      const url = "https://d-recuero.github.io/";
+      try {
+        await navigator.clipboard.writeText(url);
+        copyBtn.textContent = "Enlace copiado ✓";
+      } catch {
+        copyBtn.textContent = url;
       }
-      ctx.globalAlpha = 1;
-      requestAnimationFrame(draw);
-    };
-
-    resize();
-    window.addEventListener("resize", resize);
-    requestAnimationFrame(draw);
+      setTimeout(() => {
+        copyBtn.textContent = "Copiar enlace";
+      }, 2200);
+    });
   }
 })();

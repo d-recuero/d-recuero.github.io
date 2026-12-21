@@ -1,18 +1,21 @@
 # David Recuero — Web personal (`d-recuero.github.io`)
 
-Sitio estático minimalista (HTML + CSS + JS vanilla, **0 dependencias de build**) para mostrar certificaciones, hitos reales, prototipos y notas técnicas sin el ruido de un feed social.
+Sitio estático minimalista (HTML + CSS + JS vanilla, **0 dependencias**) en grafito oscuro mate con un solo acento ámbar táctico.
 
-Inspirado en la estética de líneas de metro y jerarquía Google Cloud de `florian-chrometz.com` (superficies alternas navy/paper, rail lateral de estaciones, diagrama `ORG → FOLDER → PROJECT`, marquee de credenciales y sitemap vertical).
+## Secciones (100 % real y anonimizado)
 
-## Qué contiene (100 % real y anonimizado)
+- **Hero + Resumen rápido:** rol actual (`Cloud Engineer GCP @ SoftwareOne`), certificaciones (`ACE`, `AZ-900`), stack diario y enlaces reales (**LinkedIn** y **Credly**).
+- **01 · Trabajo y pruebas:** fichas técnicas filtrables (*Prototipo*, *En equipo*, *En producción*) con modal desplegable:
+  - Auditor FinOps de GCP con IA *(PoC v1.0 sobre datos sintéticos, no en producción)*
+  - Landing Zone GCP con Terraform / Fabric FAST *(1 despliegue en equipo)*
+  - Hardening de Active Directory y Zero Trust *(Ford Deysa, 2023–2025)*
+- **02 · Recorrido:** saltos clave de 2023 a 2026 (base previa 2017–2023 condensada).
+- **03 · Certificaciones:** `ACE`, `AZ-900`, `Google Cybersecurity Specialization` + formación complementaria y enlace directo a Credly.
+- **04 · Una nota:** *"Por qué no pasarle un CSV de costes cloud a un LLM y rezar"*.
 
-- **01 · Día a día:** perfil en SoftwareOne (GCP), stack principal, cifras reales y certificaciones (`ACE`, `AZ-900`, `Google Cybersecurity`) + enlaces a Credly, LinkedIn y GitHub.
-- **02 · Proyectos y prototipos:** PoC **Auditor FinOps GCP con IA** *(etiquetada explícitamente como prototipo sobre datos sintéticos, no en producción)*, despliegue en equipo de 1 Landing Zone con Fabric FAST y Hardening AD / Zero Trust en Ford Deysa.
-- **03 · Hitos:** línea temporal resumida desde 2023 (con base previa 2017–2023 condensada).
-- **04 · Notas:** nota técnica sobre la arquitectura anti-alucinaciones del prototipo FinOps.
+## Extras técnicos discretos
 
-## Cómo actualizarla
-
-- **Textos y tarjetas:** `index.html` y objeto `MODAL_ITEMS` en `script.js`.
-- **Foto opcional en el Hero:** sustituye el `<svg>` dentro de `.orbit-frame` en `index.html` por un `<img src="avatar.jpg" ... />`.
-- **Regla de privacidad:** nunca añadir nombres de clientes, compañeros, proyectos internos ni IDs reales de GCP.
+- Barra de progreso de lectura superior (`2px`).
+- Atajos de teclado: `1–4` para saltar de sección, `Esc` para cerrar el modal.
+- Botón `Copiar enlace` en el pie.
+- Respeto a `prefers-reduced-motion`.
