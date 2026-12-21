@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>David Recuero — Cloud Engineer (GCP) · Hitos y Proyectos</title>
+  <meta name="description" content="Página personal de David Recuero, Cloud Engineer en SoftwareOne especializado en Google Cloud Platform, Terraform (Fabric FAST), seguridad cloud y prototipos FinOps con IA." />
+  <meta name="theme-color" content="#20344b" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2320344b'/%3E%3Ctext x='32' y='37' text-anchor='middle' fill='%23fff' font-family='monospace' font-weight='700' font-size='22'%3EDR%3C/text%3E%3Crect x='0' y='52' width='16' height='12' fill='%2357caff'/%3E%3Crect x='16' y='52' width='16' height='12' fill='%235cdb6d'/%3E%3Crect x='32' y='52' width='16' height='12' fill='%23ffd427'/%3E%3Crect x='48' y='52' width='16' height='12' fill='%23ff7daf'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Cabecera fija -->
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#inicio" aria-label="Inicio — David Recuero">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="initials">DR</span>
+          <span class="stripes"><span></span><span></span><span></span><span></span></span>
+        </span>
+        <span>David Recuero</span>
+      </a>
+      <nav class="top-nav" aria-label="Navegación principal">
+        <a href="#dia-a-dia" aria-label="Día a día"><span class="dot dot-blue" aria-hidden="true"></span><span class="nav-text">Día a día</span></a>
+        <a href="#proyectos" aria-label="Proyectos"><span class="dot dot-green" aria-hidden="true"></span><span class="nav-text">Proyectos</span></a>
+        <a href="#hitos" aria-label="Hitos"><span class="dot dot-yellow" aria-hidden="true"></span><span class="nav-text">Hitos</span></a>
+        <a href="#notas" aria-label="Notas"><span class="dot dot-pink" aria-hidden="true"></span><span class="nav-text">Notas</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Rail flotante izquierdo estilo estaciones de metro -->
+  <nav class="rail-nav" aria-label="Estaciones de la página">
+    <a class="rail-link is-active" href="#inicio" style="--node-color: var(--h-blue);" aria-label="Inicio">
+      <span class="rail-label">Inicio</span>
+    </a>
+    <a class="rail-link" href="#dia-a-dia" style="--node-color: var(--h-blue);" aria-label="Día a día">
+      <span class="rail-label">01 · Día a día</span>
+    </a>
+    <a class="rail-link" href="#proyectos" style="--node-color: var(--h-green);" aria-label="Proyectos">
+      <span class="rail-label">02 · Proyectos</span>
+    </a>
+    <a class="rail-link" href="#hitos" style="--node-color: var(--h-yellow);" aria-label="Hitos">
+      <span class="rail-label">03 · Hitos</span>
+    </a>
+    <a class="rail-link" href="#notas" style="--node-color: var(--h-pink);" aria-label="Notas">
+      <span class="rail-label">04 · Notas</span>
+    </a>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <section id="inicio" class="band hero" data-theme="navy" style="--section-color: var(--h-blue);">
+      <canvas id="star-canvas" aria-hidden="true"></canvas>
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="pill pill-cyan">Google Cloud ACE · SoftwareOne</span>
+            <p class="hero-eyebrow">David Recuero · Cloud Engineer (GCP)</p>
+            <h1 class="display">Cloud en operación.<br />Hitos sin ruido.</h1>
+            <p class="lede">
+              Opero y aseguro entornos <em>enterprise</em> en Google Cloud dentro de SoftwareOne. Aquí recojo mis certificaciones, hitos reales y prototipos sin el postureo ni el algoritmo de un feed social.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#dia-a-dia">Seguir la línea ↓</a>
+              <a class="btn btn-secondary" href="https://www.linkedin.com/in/d-recuero/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            </div>
+            <div class="scroll-hint" aria-hidden="true">Scroll</div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="orbit-frame">
+              <span class="station-dot s1" aria-hidden="true"></span>
+              <span class="station-dot s2" aria-hidden="true"></span>
+              <span class="station-dot s3" aria-hidden="true"></span>
+              <span class="station-dot s4" aria-hidden="true"></span>
+              <svg viewBox="0 0 280 280" fill="none" role="img" aria-label="Esquema de nodos Cloud de David Recuero">
+                <rect x="28" y="34" width="224" height="212" rx="28" fill="#0f1e30" stroke="#3b5a80" stroke-width="2" />
+                <text x="48" y="62" fill="#57caff" font-family="Roboto Mono, monospace" font-size="11" font-weight="700">ORG · d-recuero</text>
+                <rect x="46" y="78" width="90" height="62" rx="14" fill="#c3ecf6" stroke="#2f4c6f" stroke-width="2" />
+                <text x="58" y="102" fill="#20344b" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">GCP</text>
+                <text x="58" y="120" fill="#4a6079" font-family="Roboto Mono, monospace" font-size="9.5">ACE · IAM</text>
+                <rect x="148" y="78" width="86" height="62" rx="14" fill="#ccf6c5" stroke="#2f4c6f" stroke-width="2" />
+                <text x="160" y="102" fill="#20344b" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">IaC</text>
+                <text x="160" y="120" fill="#4a6079" font-family="Roboto Mono, monospace" font-size="9.5">TF · FAST</text>
+                <path d="M91 140V168H140M191 140V168H140M140 168V182" stroke="#57caff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                <rect x="46" y="182" width="188" height="44" rx="14" fill="#18293d" stroke="#ffd427" stroke-width="2" />
+                <circle cx="68" cy="204" r="6" fill="#5cdb6d" />
+                <text x="84" y="208" fill="#ffffff" font-family="Roboto Mono, monospace" font-size="11" font-weight="600">FinOps PoC · v1.0</text>
+              </svg>
+              <div class="orbit-badge">
+                <span class="b-name">David Recuero</span>
+                <span class="b-role">GCP · Madrid</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 líneas de navegación -->
+        <div class="hub-strip" aria-label="Resumen de las cuatro secciones">
+          <a class="hub-card" href="#dia-a-dia" style="--line-c: var(--h-blue);">
+            <div>
+              <div class="hub-num">01 · LÍNEA AZUL</div>
+              <div class="hub-name">Día a día</div>
+              <div class="hub-sub">Rol, mapa GCP y certs</div>
+            </div>
+          </a>
+          <a class="hub-card" href="#proyectos" style="--line-c: var(--h-green);">
+            <div>
+              <div class="hub-num">02 · LÍNEA VERDE</div>
+              <div class="hub-name">Proyectos</div>
+              <div class="hub-sub">Solo trabajo real y PoCs</div>
+            </div>
+          </a>
+          <a class="hub-card" href="#hitos" style="--line-c: var(--h-yellow);">
+            <div>
+              <div class="hub-num">03 · LÍNEA AMARILLA</div>
+              <div class="hub-name">Hitos</div>
+              <div class="hub-sub">Saltos clave de carrera</div>
+            </div>
+          </a>
+          <a class="hub-card" href="#notas" style="--line-c: var(--h-pink);">
+            <div>
+              <div class="hub-num">04 · LÍNEA ROSA</div>
+              <div class="hub-name">Notas</div>
+              <div class="hub-sub">Criterio técnico propio</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 · Día a día (Paper) -->
+    <section id="dia-a-dia" class="band" data-theme="paper" style="--section-color: var(--blue); --section-color-ink: #174ea6;">
+      <div class="wrap">
+        <div class="line-gutter">
+          <span class="line-station" aria-hidden="true"></span>
+          <p class="eyebrow">01 · Día a día</p>
+          <h2 class="section-title">Cloud Engineer en entornos regulados.</h2>
+          <p class="lede">
+            Con base previa de ~4 años en sistemas, redes y seguridad, hoy trabajo en Google Cloud Platform en SoftwareOne combinando operación, identidad, seguridad perimetral e IaC.
+          </p>
+
+          <!-- Diagrama estilo jerarquía GCP -->
+          <div class="arch-org" role="region" aria-label="Mapa de competencias al estilo jerarquía GCP">
+            <div class="arch-header">
+              <div class="zone-tag"><span class="badge-type">ORG</span> david-recuero · perfil público</div>
+              <span class="pill pill-outline-ink">100 % real y anonimizado</span>
+            </div>
+
+            <div class="arch-grid">
+              <div class="arch-folder blue">
+                <div class="zone-tag"><span class="badge-type">FOLDER</span> día-a-día</div>
+                <div class="folder-cards">
+                  <div class="node-card">
+                    <strong>Cloud Engineer (GCP)</strong>
+                    <span>SoftwareOne · dic 2025 → actual</span>
+                  </div>
+                  <div class="node-card">
+                    <strong>Base Sistemas &amp; Redes</strong>
+                    <span>~4 años · AD, Zero Trust, PowerShell</span>
+                  </div>
+                </div>
+                <div class="arch-project">
+                  <div class="zone-tag"><span class="badge-type">PROJECT</span> stack-principal</div>
+                  <div class="chip-row">
+                    <span class="chip">Google Cloud (GCP)</span>
+                    <span class="chip">Terraform · Fabric FAST</span>
+                    <span class="chip">IAM &amp; Entra ID</span>
+                    <span class="chip">VPC-SC &amp; SCC</span>
+                    <span class="chip">GKE &amp; Cloud Run</span>
+                    <span class="chip">Python &amp; FinOps</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="arch-folder green">
+                <div class="zone-tag"><span class="badge-type">FOLDER</span> cifras-reales</div>
+                <div class="stat-stack">
+                  <div class="stat-card">
+                    <span class="stat-num">2</span>
+                    <span class="stat-label">Certificaciones cloud<br />en vigor (ACE · AZ-900)</span>
+                  </div>
+                  <div class="stat-card">
+                    <span class="stat-num">1</span>
+                    <span class="stat-label">Landing Zone GCP<br />desplegada en equipo</span>
+                  </div>
+                  <div class="stat-card">
+                    <span class="stat-num">+200</span>
+                    <span class="stat-label">Cuentas AD depuradas<br />(Ford Deysa)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Credenciales -->
+          <div class="credentials-block">
+            <div class="cred-head">
+              <div>
+                <p class="eyebrow" style="margin-bottom: 6px;">Credenciales y formación</p>
+                <div class="cred-count">Certificaciones en vigor y radar.</div>
+              </div>
+              <a class="pill pill-outline-ink" href="https://www.credly.com/users/david-recuero" target="_blank" rel="noopener noreferrer">Verificar en Credly ↗</a>
+            </div>
+
+            <div class="cred-grid">
+              <article class="cred-card c-blue">
+                <div class="cred-issuer">Google Cloud · En vigor</div>
+                <h3>Associate Cloud Engineer (ACE)</h3>
+                <div class="cred-date">Aprobada · sep 2026</div>
+              </article>
+              <article class="cred-card c-green">
+                <div class="cred-issuer">Microsoft · En vigor</div>
+                <h3>Azure Fundamentals (AZ-900)</h3>
+                <div class="cred-date">Aprobada · oct 2025</div>
+              </article>
+              <article class="cred-card c-yellow">
+                <div class="cred-issuer">Google (Coursera)</div>
+                <h3>Google Cybersecurity Specialization</h3>
+                <div class="cred-date">Completada · jun 2025</div>
+              </article>
+            </div>
+
+            <div id="badges-marquee" class="marquee-wrap" aria-label="Otros cursos y certificaciones en radar">
+              <div class="marquee-track">
+                <span class="badge-pill">GCP Professional Cloud Architect · En calma</span>
+                <span class="badge-pill">GCP Professional Agentic Architect · En radar</span>
+                <span class="badge-pill">Crash Course on Python · Google (jul 2025)</span>
+                <span class="badge-pill">Ciberseguridad en entornos OT (ago 2025)</span>
+                <span class="badge-pill">Networking Basics · Cisco (jul 2024)</span>
+                <span class="badge-pill">Espacios de Ciberseguridad · INCIBE</span>
+                <span class="badge-pill">GCP Professional Cloud Architect · En calma</span>
+                <span class="badge-pill">GCP Professional Agentic Architect · En radar</span>
+                <span class="badge-pill">Crash Course on Python · Google (jul 2025)</span>
+                <span class="badge-pill">Ciberseguridad en entornos OT (ago 2025)</span>
+                <span class="badge-pill">Networking Basics · Cisco (jul 2024)</span>
+                <span class="badge-pill">Espacios de Ciberseguridad · INCIBE</span>
+              </div>
+            </div>
+
+            <div class="cred-controls">
+              <button id="toggle-badges" type="button" class="btn-paper" aria-pressed="false">Pausar insignias</button>
+              <a class="btn-paper" href="https://www.credly.com/users/david-recuero" target="_blank" rel="noopener noreferrer">Credly ↗</a>
+              <a class="btn-paper" href="https://www.linkedin.com/in/d-recuero/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <a class="btn-paper" href="https://github.com/d-recuero" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ticker divisor -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-inner">
+        <span>Cloud en operación</span>
+        <span>Hitos sin ruido</span>
+        <span>GCP · Terraform · Seguridad · FinOps</span>
+        <span>Cloud en operación</span>
+        <span>Hitos sin ruido</span>
+        <span>GCP · Terraform · Seguridad · FinOps</span>
+      </div>
+    </div>
+
+    <!-- 02 · Proyectos (Deep Navy, Verde) -->
+    <section id="proyectos" class="band" data-theme="deep" style="--section-color: var(--h-green);">
+      <div class="wrap">
+        <div class="line-gutter">
+          <span class="line-station" aria-hidden="true"></span>
+          <p class="eyebrow">02 · Proyectos y prototipos</p>
+          <h2 class="section-title">Pocos, pero reales y verificables.</h2>
+          <p class="lede">
+            Solo lo que he construido o en lo que he participado de verdad, diferenciando explícitamente lo que es un prototipo de lo que ya ha pasado por entornos reales.
+          </p>
+
+          <div class="projects-grid">
+            <!-- Destacada: PoC honesta -->
+            <article class="project-card featured">
+              <div>
+                <div class="card-pills">
+                  <span class="pill pill-yellow">Prototipo / PoC</span>
+                  <span class="pill pill-outline-cyan">No en producción</span>
+                </div>
+                <h3>Auditor FinOps de Google Cloud (GCP) con IA</h3>
+                <p>
+                  Idea propia en fase de prototipo: detección determinista de desperdicio en GCP con Python + Pydantic v2 y narrativa ejecutiva desacoplada vía Gemini / Vertex AI con <code>verify_grounding</code> y fallback offline. Probada solo con datos sintéticos.
+                </p>
+                <div class="mini-metrics" aria-label="Métricas sobre dataset sintético de demo">
+                  <div class="mini-metric">
+                    <strong>15</strong>
+                    <span>Hallazgos (demo sintética)</span>
+                  </div>
+                  <div class="mini-metric">
+                    <strong>13,44 %</strong>
+                    <span>Ahorro simulado</span>
+                  </div>
+                  <div class="mini-metric">
+                    <strong>22/22</strong>
+                    <span>Tests pytest en verde</span>
+                  </div>
+                </div>
+              </div>
+              <div class="project-foot">
+                <span>Python 3.12 · FastAPI · Cloud Run</span>
+                <button type="button" class="card-action" data-modal="proj-finops">Ver arquitectura →</button>
+              </div>
+            </article>
+
+            <article class="project-card">
+              <div>
+                <div class="card-pills">
+                  <span class="pill pill-green">Terraform</span>
+                  <span class="pill pill-outline-cyan">En equipo</span>
+                </div>
+                <h3>Landing Zone GCP con Fabric FAST</h3>
+                <p>
+                  Participación guiada en equipo en el despliegue de 1 Landing Zone GCP (<em>Hub &amp; Spoke</em>, Shared VPC, Project Factory) en un entorno <em>enterprise</em> regulado.
+                </p>
+              </div>
+              <div class="project-foot">
+                <span>Cloud Foundation Fabric</span>
+                <button type="button" class="card-action" data-modal="proj-fast">Ver detalle →</button>
+              </div>
+            </article>
+
+            <article class="project-card wide">
+              <div>
+                <div class="card-pills">
+                  <span class="pill pill-cyan">En producción</span>
+                  <span class="pill pill-outline-green">Ford Deysa · PowerShell</span>
+                </div>
+                <h3>Hardening de Active Directory y Zero Trust</h3>
+                <p>
+                  Automatización con PowerShell para depurar +200 cuentas inactivas, refuerzo con GPOs, rediseño de ACLs bajo enfoque Zero Trust y respaldo de 100 GB de datos críticos compartidos.
+                </p>
+              </div>
+              <div class="project-foot">
+                <span>2023 – 2025 · Sistemas</span>
+                <button type="button" class="card-action" data-modal="proj-ad">Ver detalle →</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · Hitos (Navy, Amarillo) -->
+    <section id="hitos" class="band" data-theme="navy" style="--section-color: var(--h-yellow);">
+      <div class="wrap">
+        <div class="line-gutter">
+          <span class="line-station" aria-hidden="true"></span>
+          <p class="eyebrow">03 · Hitos</p>
+          <h2 class="section-title">De soporte IT a ingeniería Cloud.</h2>
+          <p class="lede">
+            Solo los saltos que de verdad explican el recorrido, sin inflar el cronograma con relleno.
+          </p>
+
+          <div class="timeline" role="list">
+            <article class="milestone" role="listitem">
+              <div class="m-date">Dic 2026</div>
+              <div>
+                <h3>PoC v1.0 — Auditor FinOps de GCP con IA</h3>
+                <p>Prototipo funcional sobre datos sintéticos (no en producción), con CI en GitHub Actions, ADRs y 22 tests automáticos en verde.</p>
+                <span class="m-tag">Prototipo personal · FinOps</span>
+              </div>
+            </article>
+            <article class="milestone" role="listitem">
+              <div class="m-date">Sep 2026</div>
+              <div>
+                <h3>Google Cloud Associate Cloud Engineer (ACE)</h3>
+                <p>Certificación oficial aprobada tras 9 meses de operación real en proyectos <em>enterprise</em>.</p>
+                <span class="m-tag">Certificación oficial</span>
+              </div>
+            </article>
+            <article class="milestone" role="listitem">
+              <div class="m-date">Dic 2025</div>
+              <div>
+                <h3>Cloud Engineer (GCP) en SoftwareOne</h3>
+                <p>Salto a servicios gestionados en Google Cloud: operación, IAM/Entra ID, VPC-SC, SCC y 1 Landing Zone con Fabric FAST en equipo.</p>
+                <span class="m-tag">Rol actual</span>
+              </div>
+            </article>
+            <article class="milestone" role="listitem">
+              <div class="m-date">Oct 2025</div>
+              <div>
+                <h3>Microsoft Certified: Azure Fundamentals (AZ-900)</h3>
+                <p>Base multi-cloud complementaria antes de centrar el foco operativo en GCP.</p>
+                <span class="m-tag">Certificación oficial</span>
+              </div>
+            </article>
+            <article class="milestone" role="listitem">
+              <div class="m-date">2023 – 2025</div>
+              <div>
+                <h3>Ford Deysa — Responsable de soporte y administración IT</h3>
+                <p>Hardening de Active Directory, migración Zero Trust de 100 GB y automatización PowerShell. <em>(Base previa 2017–2023: SMR, DAM e ICP.)</em></p>
+                <span class="m-tag">Madrid · Indefinido</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · Notas (Paper, Rosa) -->
+    <section id="notas" class="band" data-theme="paper" style="--section-color: var(--red); --section-color-ink: #b81d5c;">
+      <div class="wrap">
+        <div class="line-gutter">
+          <span class="line-station" aria-hidden="true"></span>
+          <p class="eyebrow">04 · Notas</p>
+          <h2 class="section-title">Escritura que se queda aquí.</h2>
+          <p class="lede">
+            Por ahora una sola nota propia, basada en lo aprendido diseñando la PoC de FinOps. Iré sumando más cuando haya trabajo real que merezca contarse.
+          </p>
+
+          <!-- Nota destacada split 50/50 -->
+          <article class="article-featured">
+            <div class="article-graphic" aria-hidden="true">
+              <svg viewBox="0 0 420 260" fill="none">
+                <rect x="14" y="18" width="392" height="224" rx="20" fill="#0f1e30" stroke="#3b5a80" stroke-width="2" />
+                <text x="34" y="46" fill="#ff7daf" font-family="Roboto Mono, monospace" font-size="11" font-weight="700">ARQUITECTURA ANTI-ALUCINACIONES</text>
+                <rect x="34" y="70" width="110" height="72" rx="14" fill="#c3ecf6" stroke="#2f4c6f" stroke-width="2" />
+                <text x="48" y="98" fill="#20344b" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Python</text>
+                <text x="48" y="116" fill="#4a6079" font-family="Roboto Mono, monospace" font-size="9.5">6 reglas FinOps</text>
+                <text x="48" y="130" fill="#4a6079" font-family="Roboto Mono, monospace" font-size="9.5">Pydantic v2</text>
+
+                <path d="M144 106H168" stroke="#57caff" stroke-width="3" stroke-linecap="round" />
+                <rect x="168" y="70" width="94" height="72" rx="14" fill="#fff2cc" stroke="#2f4c6f" stroke-width="2" />
+                <text x="180" y="98" fill="#20344b" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">JSON ~6KB</text>
+                <text x="180" y="118" fill="#4a6079" font-family="Roboto Mono, monospace" font-size="9.5">sin datos</text>
+                <text x="180" y="130" fill="#4a6079" font-family="Roboto Mono, monospace" font-size="9.5">crudos</text>
+
+                <path d="M262 106H286" stroke="#ffd427" stroke-width="3" stroke-linecap="round" />
+                <rect x="286" y="70" width="100" height="72" rx="14" fill="#ccf6c5" stroke="#2f4c6f" stroke-width="2" />
+                <text x="300" y="98" fill="#20344b" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Gemini AI</text>
+                <text x="300" y="116" fill="#4a6079" font-family="Roboto Mono, monospace" font-size="9.5">solo narrativa</text>
+                <text x="300" y="130" fill="#4a6079" font-family="Roboto Mono, monospace" font-size="9.5">ejecutiva</text>
+
+                <rect x="34" y="168" width="352" height="52" rx="14" fill="#18293d" stroke="#5cdb6d" stroke-width="2" />
+                <text x="210" y="198" text-anchor="middle" fill="#5cdb6d" font-family="Roboto Mono, monospace" font-size="9.5" font-weight="700">verify_grounding() → 0 € inventados · fallback offline</text>
+              </svg>
+            </div>
+            <div class="article-body">
+              <span class="mono" style="font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #b81d5c;">Nota #01 · Borrador</span>
+              <h3>Por qué no pasarle un CSV de costes cloud a un LLM y rezar</h3>
+              <p>
+                Cómo separé la parte determinista (Python + Pydantic v2 + 22 tests) de la generativa (Gemini / Vertex AI con verificación de cifras) en mi prototipo FinOps para GCP.
+              </p>
+              <div class="article-tags">
+                <span class="pill pill-outline-ink">GCP</span>
+                <span class="pill pill-outline-ink">FinOps</span>
+                <span class="pill pill-outline-ink">Python</span>
+                <span class="pill pill-outline-ink">IA aplicada</span>
+              </div>
+              <button type="button" class="btn-read-article" data-modal="note-finops">Leer nota completa →</button>
+            </div>
+          </article>
+
+          <p class="earlier-label" style="margin-top: 28px;">Sin relleno: la siguiente nota llegará cuando el prototipo pase a entorno real o cierre un nuevo reto técnico.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer estilo metro -->
+  <footer id="contacto" class="band" data-theme="ink" style="--section-color: var(--h-green);">
+    <div class="wrap">
+      <div class="footer-cta">
+        <div>
+          <p class="eyebrow">Fin de la línea</p>
+          <h2 class="section-title" style="color: #fff;">Hablemos de Cloud.</h2>
+          <p class="lede">
+            Si quieres contrastar algún tema de GCP, Terraform, seguridad o prototipos FinOps, me encuentras aquí.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-green" href="https://www.linkedin.com/in/d-recuero/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a class="btn btn-outline-green" href="https://www.credly.com/users/david-recuero" target="_blank" rel="noopener noreferrer">Credly ↗</a>
+            <a class="btn btn-outline-green" href="https://github.com/d-recuero" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+        <svg class="footer-arrow" viewBox="0 0 160 120" fill="none" aria-hidden="true">
+          <path d="M12 60H142M96 16L142 60L96 104" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <div class="sitemap" aria-label="Mapa del sitio">
+        <div class="map-col" style="--col-c: var(--h-blue);">
+          <h5>Día a día</h5>
+          <ul>
+            <li><a href="#dia-a-dia">Perfil GCP</a></li>
+            <li><a href="#dia-a-dia">Stack principal</a></li>
+            <li><a href="#dia-a-dia">Certificaciones</a></li>
+          </ul>
+        </div>
+        <div class="map-col" style="--col-c: var(--h-green);">
+          <h5>Proyectos</h5>
+          <ul>
+            <li><a href="#proyectos">Auditor FinOps (PoC)</a></li>
+            <li><a href="#proyectos">Landing Zone FAST</a></li>
+            <li><a href="#proyectos">Hardening AD (Ford Deysa)</a></li>
+          </ul>
+        </div>
+        <div class="map-col" style="--col-c: var(--h-yellow);">
+          <h5>Hitos</h5>
+          <ul>
+            <li><a href="#hitos">SoftwareOne (2025→)</a></li>
+            <li><a href="#hitos">Google Cloud ACE</a></li>
+            <li><a href="#hitos">Ford Deysa (2023–2025)</a></li>
+          </ul>
+        </div>
+        <div class="map-col" style="--col-c: var(--h-pink);">
+          <h5>Enlaces</h5>
+          <ul>
+            <li><a href="https://www.linkedin.com/in/d-recuero/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+            <li><a href="https://www.credly.com/users/david-recuero" target="_blank" rel="noopener noreferrer">Credly ↗</a></li>
+            <li><a href="https://github.com/d-recuero" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 David Recuero · Madrid</span>
+        <div class="footer-links">
+          <a href="#inicio">Volver arriba ↑</a>
+          <button id="toggle-animations" type="button" class="btn-pause" aria-pressed="false">Pausar animaciones</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal reutilizable -->
+  <div id="detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-panel">
+      <button id="modal-close" type="button" class="modal-close" aria-label="Cerrar ventana">Cerrar ✕</button>
+      <p id="modal-eyebrow" class="eyebrow" style="color: #174ea6; margin-bottom: 4px;"></p>
+      <h3 id="modal-title"></h3>
+      <div id="modal-body" class="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
