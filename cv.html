@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CV — David Recuero | Cloud Engineer (Google Cloud)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 9mm 12mm 9mm 12mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #14171f;
+      background: #ffffff;
+      font-size: 8.6pt;
+      line-height: 1.33;
+      -webkit-font-smoothing: antialiased;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+
+    .screen-bar {
+      max-width: 210mm;
+      margin: 14px auto 0;
+      padding: 10px 16px;
+      background: #13151a;
+      color: #f2f3f5;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .screen-bar a,
+    .screen-bar button {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 7px;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid #353b47;
+      background: #1b1f27;
+      color: #f2f3f5;
+    }
+
+    .screen-bar .primary {
+      background: #e2b13c;
+      color: #0c0d10;
+      border-color: #e2b13c;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 210mm;
+      margin: 0 auto;
+    }
+
+    @media screen {
+      body {
+        background: #eef0f4;
+        padding: 0 12px 28px;
+      }
+      .page {
+        background: #ffffff;
+        margin-top: 14px;
+        padding: 9mm 12mm;
+        box-shadow: 0 10px 30px rgba(12, 13, 16, 0.12);
+        border-radius: 6px;
+      }
+    }
+
+    @media print {
+      .screen-bar {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .page {
+        max-width: none;
+        padding: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Header */
+    .cv-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #14171f;
+      margin-bottom: 8px;
+    }
+
+    .cv-name {
+      font-family: "Space Grotesk", "Inter", sans-serif;
+      font-size: 20pt;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+      color: #0c0d10;
+    }
+
+    .cv-role {
+      font-size: 9.4pt;
+      font-weight: 600;
+      color: #9e6f0d;
+      margin-top: 3px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .cv-contact {
+      text-align: right;
+      font-size: 7.9pt;
+      color: #374151;
+      line-height: 1.44;
+      white-space: nowrap;
+    }
+
+    .cv-contact a {
+      color: #14171f;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .cv-contact .sep {
+      color: #9ca3af;
+      margin: 0 4px;
+    }
+
+    /* Summary */
+    .summary {
+      font-size: 8.45pt;
+      color: #262b36;
+      margin-bottom: 8px;
+      line-height: 1.38;
+    }
+
+    /* Section headings */
+    .section {
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: "Space Grotesk", "Inter", sans-serif;
+      font-size: 8.8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #0c0d10;
+      padding-bottom: 2.5px;
+      border-bottom: 1px solid #d6dae2;
+      margin-bottom: 5.5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 5.5px;
+      height: 5.5px;
+      border-radius: 1.5px;
+      background: #c48f1c;
+    }
+
+    /* Experience entries */
+    .entry {
+      margin-bottom: 6.5px;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 1.5px;
+    }
+
+    .entry-title {
+      font-weight: 700;
+      font-size: 9pt;
+      color: #0c0d10;
+    }
+
+    .entry-org {
+      font-weight: 500;
+      color: #374151;
+    }
+
+    .entry-date {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 7.5pt;
+      font-weight: 500;
+      color: #4b5563;
+      white-space: nowrap;
+    }
+
+    ul.bullets {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    ul.bullets li {
+      position: relative;
+      padding-left: 10px;
+      margin-bottom: 2px;
+      color: #1f2430;
+      font-size: 8.25pt;
+    }
+
+    ul.bullets li::before {
+      content: "▪";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #b4831a;
+      font-size: 7.6pt;
+    }
+
+    ul.bullets li strong {
+      color: #0c0d10;
+      font-weight: 600;
+    }
+
+    .stack-line {
+      margin-top: 2.5px;
+      font-size: 7.75pt;
+      color: #4b5563;
+    }
+
+    .stack-line strong {
+      color: #14171f;
+      font-weight: 600;
+    }
+
+    /* Projects 2-column compact cards */
+    .proj-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .proj-box {
+      border: 1px solid #e2e5ec;
+      border-left: 2.5px solid #c48f1c;
+      border-radius: 5px;
+      padding: 5.5px 8px;
+      background: #fafbfc;
+    }
+
+    .proj-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+
+    .proj-title {
+      font-weight: 700;
+      font-size: 8.25pt;
+      color: #0c0d10;
+    }
+
+    .proj-badge {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 6.7pt;
+      color: #8c620a;
+      background: #fbf3df;
+      padding: 1px 4.5px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    .proj-desc {
+      font-size: 7.9pt;
+      color: #262b36;
+      line-height: 1.32;
+    }
+
+    .proj-link {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 7.2pt;
+      color: #374151;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 2.5px;
+    }
+
+    /* Two-column lower section */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 13px;
+    }
+
+    .skill-row {
+      margin-bottom: 3px;
+      font-size: 8.05pt;
+      color: #1f2430;
+    }
+
+    .skill-row strong {
+      color: #0c0d10;
+      font-weight: 600;
+    }
+
+    .cert-list {
+      list-style: none;
+    }
+
+    .cert-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+      font-size: 8.05pt;
+      margin-bottom: 2.5px;
+      color: #1f2430;
+    }
+
+    .cert-list li strong {
+      color: #0c0d10;
+      font-weight: 600;
+    }
+
+    .cert-date {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 7.3pt;
+      color: #4b5563;
+      white-space: nowrap;
+    }
+
+    .edu-item {
+      margin-bottom: 3.5px;
+      font-size: 8.05pt;
+    }
+
+    .edu-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .edu-meta {
+      color: #4b5563;
+      font-size: 7.7pt;
+    }
+
+    .footer-meta {
+      margin-top: 5px;
+      padding-top: 4px;
+      border-top: 1px solid #e5e7eb;
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.4pt;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+  <div class="screen-bar">
+    <span><strong>CV · David Recuero</strong> — Versión optimizada ATS (1 página A4)</span>
+    <div style="display:flex; gap:8px;">
+      <a href="index.html">← Volver al portfolio</a>
+      <a class="primary" href="CV-David-Recuero.pdf" download="CV-David-Recuero.pdf">Descargar PDF ↓</a>
+      <button type="button" onclick="window.print()">Imprimir</button>
+    </div>
+  </div>
+
+  <main class="page">
+    <!-- Cabecera -->
+    <header class="cv-header">
+      <div>
+        <h1 class="cv-name">David Recuero</h1>
+        <div class="cv-role">Cloud Engineer (Google Cloud) · Terraform · Security &amp; FinOps</div>
+      </div>
+      <div class="cv-contact">
+        <div>Madrid, España (híbrido / remoto)</div>
+        <div>
+          <a href="https://d-recuero.github.io/">d-recuero.github.io</a>
+          <span class="sep">·</span>
+          <a href="https://www.linkedin.com/in/d-recuero/">linkedin.com/in/d-recuero</a>
+        </div>
+        <div>
+          <a href="https://github.com/d-recuero">github.com/d-recuero</a>
+          <span class="sep">·</span>
+          <a href="https://www.credly.com/users/david-recuero">credly.com/users/david-recuero</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Perfil profesional -->
+    <p class="summary">
+      <strong>Cloud Engineer especializado en Google Cloud Platform (GCP)</strong> con base previa de casi 4 años en administración de sistemas, redes y Active Directory. En mi día a día opero y aseguro entornos <em>enterprise</em> en sectores regulados trabajando con <strong>Terraform (Fabric FAST)</strong>, seguridad perimetral y hardening (<strong>VPC Service Controls, Security Command Center, IAM</strong>), identidad híbrida (<strong>Cloud Identity / Entra ID</strong>), <strong>GKE</strong> y automatización práctica con Python e IA aplicada a FinOps.
+    </p>
+
+    <!-- Experiencia -->
+    <section class="section">
+      <h2 class="section-title">Experiencia Profesional</h2>
+
+      <article class="entry">
+        <div class="entry-head">
+          <div><span class="entry-title">Cloud Engineer (Google Cloud)</span> · <span class="entry-org">SoftwareOne (Partner Google Cloud) · Madrid</span></div>
+          <span class="entry-date">Dic 2025 – Actualidad</span>
+        </div>
+        <ul class="bullets">
+          <li><strong>Operación de Servicios Gestionados GCP:</strong> soporte, operación y seguimiento en clientes de sectores regulados cubriendo Compute Engine, GKE, Cloud SQL, Cloud Storage, conectividad híbrida (Shared VPC, Cloud Interconnect, Cloud VPN, Cloud DNS, PSC), accesos seguros mediante <strong>IAP</strong> y observabilidad (Cloud Monitoring, Elastic/Kibana e ILM).</li>
+          <li><strong>Seguridad Cloud, Hardening e Identidad:</strong> remediación de hallazgos de <strong>Security Command Center (SCC)</strong> (Shielded VM, Secure Boot, GKE privado, Cloud SQL SSL, UBLA en GCS), diagnóstico de bloqueos en <strong>VPC Service Controls</strong> (<em>Violation Analyzer</em>), revisión IAM bajo mínimo privilegio e integración <strong>Cloud Identity ↔ Microsoft Entra ID</strong> (SSO SAML / SCIM).</li>
+          <li><strong>Infraestructura como Código (IaC):</strong> participación guiada en equipo en el despliegue de 1 Landing Zone GCP (<em>Hub &amp; Spoke</em>, Shared VPC, Project Factory) con <strong>Terraform</strong> y <strong>Cloud Foundation Fabric FAST</strong>.</li>
+          <li><strong>Automatización y tutorización técnica:</strong> diseño de prototipos internos de automatización FinOps con Python e IA aplicada y acompañamiento técnico inicial en tareas acotadas de Terraform bajo revisión en Git.</li>
+        </ul>
+        <div class="stack-line"><strong>Stack:</strong> GCP, Terraform (Fabric FAST), VPC-SC, SCC, IAM, Cloud Identity / Entra ID, GKE, Cloud Run, Cloud SQL, IAP, Cloud Monitoring, Elastic, Python, Linux, Git.</div>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <div><span class="entry-title">Responsable de Soporte y Administración de Sistemas IT</span> · <span class="entry-org">Ford Deysa · Madrid</span></div>
+          <span class="entry-date">Abr 2023 – Dic 2025</span>
+        </div>
+        <ul class="bullets">
+          <li><strong>Hardening de Active Directory:</strong> automatización con <strong>PowerShell</strong> para identificar y dar de baja más de 200 cuentas inactivas y refuerzo de directivas de seguridad mediante GPOs.</li>
+          <li><strong>Migración bajo enfoque Zero Trust:</strong> rediseño de ACLs, documentación de permisos y respaldo íntegro de 100 GB de datos compartidos críticos.</li>
+          <li><strong>Automatización operativa e intranet:</strong> desarrollo de scripts PowerShell para backups e inventarios y modernización de la intranet corporativa heredada en HTML.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <div><span class="entry-title">Técnico de Soporte Informático</span> · <span class="entry-org">ICP · Madrid</span></div>
+          <span class="entry-date">Dic 2021 – Mar 2023</span>
+        </div>
+        <ul class="bullets">
+          <li>Soporte técnico a oficina y almacén, administración básica de Active Directory, microinformática y mantenimiento de terminales y conectividad de red. <em>(Prácticas previas 2018–2021 en Fujitsu y Ministerio de Seguridad Social y Trabajo: biometría Palm-Secure, PostgreSQL, análisis de tráfico y ciberseguridad.)</em></li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- Proyectos y Prototipos Verificables -->
+    <section class="section">
+      <h2 class="section-title">Proyectos Técnicos y Prototipos</h2>
+      <div class="proj-grid">
+        <div class="proj-box">
+          <div class="proj-head">
+            <span class="proj-title">Shift-Left FinOps (Terraform + Infracost)</span>
+            <span class="proj-badge">Open Source · CI en vivo</span>
+          </div>
+          <p class="proj-desc">
+            Lab preventivo en GitHub Actions que ejecuta <code>fmt/validate/plan</code> offline, <code>terraform test</code> con <code>mock_provider</code> (bloquea Cloud SQL <code>REGIONAL</code> fuera de <code>pro</code>, exige UBLA/lifecycle en GCS y VM sin IP pública) y bot Infracost EUR en PR (demo PR #1: +98 €/mes).
+          </p>
+          <a class="proj-link" href="https://github.com/d-recuero/tf-gcp-infracost-lab">github.com/d-recuero/tf-gcp-infracost-lab</a>
+        </div>
+
+        <div class="proj-box">
+          <div class="proj-head">
+            <span class="proj-title">Auditor FinOps GCP con IA (PoC v1.0)</span>
+            <span class="proj-badge">Prototipo · No prod</span>
+          </div>
+          <p class="proj-desc">
+            Prototipo en Python 3.12, FastAPI, Pydantic v2 y Cloud Run sobre datos 100 % sintéticos (22 tests <code>pytest</code>). 6 reglas deterministas calculan ahorros y comandos <code>gcloud</code>; Gemini/Vertex AI solo redacta el resumen verificado con <code>verify_grounding</code> y fallback offline.
+          </p>
+          <a class="proj-link" href="https://d-recuero.github.io/#trabajo">d-recuero.github.io/#trabajo</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bloque inferior: Skills + Certificaciones y Formación -->
+    <div class="two-col">
+      <div>
+        <section class="section">
+          <h2 class="section-title">Stack Técnico</h2>
+          <div class="skill-row"><strong>Google Cloud (GCP):</strong> GKE, Compute Engine, Cloud Run, Cloud SQL, GCS, Shared VPC, VPC-SC, SCC, IAM, IAP, Interconnect/VPN, Cloud Monitoring.</div>
+          <div class="skill-row"><strong>IaC &amp; DevOps:</strong> Terraform (Fabric FAST, <code>terraform test</code>, workspaces), Infracost, Docker, Kubernetes, Helm, GitHub Actions, GitLab CI, Ansible.</div>
+          <div class="skill-row"><strong>Desarrollo e IA aplicada:</strong> Python (FastAPI, Pydantic v2, pytest), PowerShell, Bash, Gemini / Vertex AI (arquitecturas deterministas + grounding), FinOps.</div>
+          <div class="skill-row"><strong>Identidad y Sistemas:</strong> Cloud Identity, Microsoft Entra ID (SSO/SCIM), Windows Server, Active Directory, GPOs, Linux, Elastic/Kibana, redes LAN/WAN.</div>
+          <div class="skill-row"><strong>Multi-cloud e Idiomas:</strong> Azure (AZ-900), AWS básico · Español nativo · Inglés B1+ (en progreso hacia B2).</div>
+        </section>
+      </div>
+
+      <div>
+        <section class="section">
+          <h2 class="section-title">Certificaciones</h2>
+          <ul class="cert-list">
+            <li><span><strong>Google Cloud Associate Cloud Engineer (ACE)</strong></span><span class="cert-date">Sep 2026</span></li>
+            <li><span><strong>Microsoft Azure Fundamentals (AZ-900)</strong></span><span class="cert-date">Oct 2025</span></li>
+            <li><span><strong>Google Cybersecurity Specialization</strong> (Coursera)</span><span class="cert-date">Jun 2025</span></li>
+            <li><span>Crash Course on Python (Google) · Ciberseguridad OT · Cisco Networking</span><span class="cert-date">2024–25</span></li>
+          </ul>
+        </section>
+
+        <section class="section" style="margin-bottom:0;">
+          <h2 class="section-title">Formación Reglada</h2>
+          <div class="edu-item">
+            <div class="edu-head"><strong>CFGS Desarrollo de Aplicaciones Multiplataforma (DAM)</strong><span class="cert-date">2019–2021</span></div>
+            <div class="edu-meta">Centro Profesional Joyfe · Madrid (Java, Python, C#, SQL)</div>
+          </div>
+          <div class="edu-item" style="margin-bottom:0;">
+            <div class="edu-head"><strong>CFGM Sistemas Microinformáticos y Redes (SMR)</strong><span class="cert-date">2017–2019</span></div>
+            <div class="edu-meta">Centro Profesional Joyfe · Madrid</div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="footer-meta">
+      <span>David Recuero · Cloud Engineer (GCP)</span>
+      <span>Actualizado: Diciembre 2026 · Verificación de credenciales en credly.com/users/david-recuero</span>
+    </footer>
+  </main>
+</body>
+</html>
